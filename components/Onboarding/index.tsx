@@ -3,7 +3,10 @@ import React, { useContext, useRef } from 'react';
 import { ImageBackground, StyleSheet, View } from 'react-native';
 import Onboarding from 'react-native-onboarding-swiper';
 import Intro from "./Intro";
+import StepFour from './StepFour';
 import StepOne from './StepOne';
+import StepThree from './StepThree';
+import StepTwo from './StepTwo';
 
 const OnboardingScreen: React.FC = () => {
     const onboardingRef = useRef<Onboarding>(null);
@@ -13,8 +16,8 @@ const OnboardingScreen: React.FC = () => {
         await setOnboardingCompleteAndCache(true);
     };
 
-    const skipToLastPage = () => {
-        onboardingRef.current?.goToPage(1, true);
+    const skipToNextPage = () => {
+        onboardingRef.current?.goNext();
     };
 
     return (
@@ -33,13 +36,30 @@ const OnboardingScreen: React.FC = () => {
                     {
                         backgroundColor: 'transparent',
                         image: <View />,
-                        title: <Intro skipToLastPage={skipToLastPage} />,
+                        title: <Intro skipToNextPage={skipToNextPage} />,
                         subtitle: '',
                     },
                     {
                         backgroundColor: 'transparent',
                         image: <View />,
-                        title: <StepOne />,
+                        title: <StepOne skipToNextPage={skipToNextPage} />,
+                        subtitle: '',
+                    },
+                    {
+                        backgroundColor: 'transparent',
+                        image: <View />,
+                        title: <StepTwo skipToNextPage={skipToNextPage} />,
+                        subtitle: '',
+                    },
+                    {
+                        backgroundColor: 'transparent',
+                        image: <View />,
+                        title: <StepThree skipToNextPage={skipToNextPage} />,
+                        subtitle: '',
+                    }, {
+                        backgroundColor: 'transparent',
+                        image: <View />,
+                        title: <StepFour />,
                         subtitle: '',
                     }
                 ]}

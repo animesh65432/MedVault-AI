@@ -5,16 +5,16 @@ import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native"
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons'
 
 type Props = {
-    skipToLastPage: () => void
+    skipToNextPage: () => void
 
 }
-const Intro: React.FC<Props> = ({ skipToLastPage }) => {
+const Intro: React.FC<Props> = ({ skipToNextPage }) => {
     return (
         <View style={styles.container}>
             <Image
                 source={require('../../../assets/images/icon.png')}
                 style={styles.logo}
-                resizeMode="contain"
+                resizeMode="cover"
             />
             <View>
                 <Text style={styles.title}>Health records,</Text>
@@ -23,7 +23,7 @@ const Intro: React.FC<Props> = ({ skipToLastPage }) => {
                     <Text style={styles.title}>organized</Text>
                     <TouchableOpacity
                         style={styles.button}
-                        onPress={skipToLastPage}
+                        onPress={skipToNextPage}
                     >
                         <MaterialIcons
                             name="arrow-forward-ios"
