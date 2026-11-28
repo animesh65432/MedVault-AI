@@ -1,14 +1,15 @@
+import { OnboardingContext } from '@/context';
 import { fs } from '@/utils/fs';
 import { scale } from '@/utils/scale';
-import React from 'react';
-import { Image, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import React, { useContext } from 'react';
+import { Image, StyleSheet, Text, View } from "react-native";
+import { SwipeButton } from 'react-native-expo-swipe-button';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import SwipeButton from 'rn-swipe-button';
 import ClockSvg from "../../../assets/images/alarm-clock.svg";
 
-const { width } = useWindowDimensions();
 
 const StepFour: React.FC = () => {
+    const { setOnboardingCompleteAndCache } = useContext(OnboardingContext)
     return (
         <View style={styles.container}>
             <Image
@@ -25,17 +26,31 @@ const StepFour: React.FC = () => {
                     preserveAspectRatio="xMidYMid meet"
                 />
                 <SwipeButton
-                    width={width - scale(30)}
-                    railBackgroundColor="#000000"
-                    thumbIconBackgroundColor="#e6eaef"
-                    thumbIconComponent={() => (
+                    titleStyle={styles.buttonTittle}
+                    circleSize={scale(64)}
+                    circleBackgroundColor="#D9F99D"
+                    borderRadius={scale(180)}
+                    Icon={
                         <MaterialIcons
-                            name="favorite"
-                            size={scale(24)}
-                            color="#FFF"
+                            name="arrow-forward"
+                            size={scale(26)}
+                            color="#0D483F"
                         />
-                    )}
-                    title=""
+                    }
+                    title="Swipe to get started"
+                    underlayTitle="Welcome to MedVault AI"
+                    underlayTitleStyle={{
+                        color: "#FFFFFF",
+                        fontSize: scale(14),
+                        fontWeight: "600",
+                    }}
+                    containerStyle={{
+                        backgroundColor: "#0D483F",
+                        borderRadius: scale(180),
+                    }}
+                    onComplete={() => {
+                        setOnboardingCompleteAndCache(true)
+                    }}
                 />
             </View>
         </View>
@@ -72,6 +87,21 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         alignSelf: 'flex-end',
+    },
+    buttonTittle: {
+        fontFamily: "Aeonik-Medium",
+        color: "#FFFFFF"
+    },
+    heading: {
+        color: "#0D483F",
+        fontSize: scale(28),
+        fontWeight: "700",
+    },
+    subtitle: {
+        color: "#6E827B",
+        fontSize: scale(15),
+        lineHeight: scale(23),
+        textAlign: "center",
     },
 });
 
