@@ -1,186 +1,156 @@
-import { fs } from "@/utils/fs";
-import { scale } from "@/utils/scale";
-import { vScale } from "@/utils/vScale";
-import { useState } from 'react';
+import { fs } from '@/utils/fs';
+import { scale } from '@/utils/scale';
+import { vScale } from '@/utils/vScale';
+import { useRef, useState } from 'react';
 import {
-    KeyboardAvoidingView,
-    StyleSheet
-} from "react-native";
+    Image,
+    Keyboard,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
+} from 'react-native';
+import { KeyboardStickyView } from 'react-native-keyboard-controller';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Toast from 'react-native-toast-message';
 
-const COLORS = {
-    dark: '#1B3B36',
-    cream: '#F5F3E7',
-    gray: '#6B7280',
-    border: '#D9DED9',
-    borderFocus: '#1B3B36',
-    ring: '#CFE0D3',
-    bg: '#FFFFFF',
-};
-
-export default function NameInputScreen({
-    onContinue,
-}: {
+type Props = {
     onContinue: (name: string) => void;
     isActive: boolean;
-}) {
+};
+
+const NameInputScreen = ({ onContinue, isActive }: Props) => {
     const [name, setName] = useState('');
-    const canContinue = name.trim().length > 0;
+    const inputRef = useRef<TextInput>(null);
+    const insets = useSafeAreaInsets();
+
 
     const handleContinue = () => {
-        onContinue(name.trim());
-    };
-    return (
-        <KeyboardAvoidingView
-            style={styles.container}
-        >
+        const trimmed = name.trim();
 
-        </KeyboardAvoidingView>
+        if (trimmed.length === 0) {
+            Keyboard.dismiss();
+            Toast.show({
+                type: 'error',
+                text1: 'Name is required',
+                text2: 'Please enter your name to continue',
+            });
+            return;
+        }
+
+        onContinue(trimmed);
+    };
+
+    return (
+        <View style={styles.container}>
+            <Image
+                style={styles.image}
+                resizeMode="contain"
+                source={require('../../../assets/images/NameInputScreen.png')}
+            />
+
+            <KeyboardStickyView offset={{ closed: 0, opened: 0 }}>
+                <View
+                    style={[
+                        styles.belowContainer,
+                        { paddingBottom: insets.bottom + scale(16) },
+                    ]}
+                >
+                    <View>
+                        <Text style={styles.title}>What's your name?</Text>
+                        <Text style={styles.subtitle}>
+                            We'll use this name on your profile and to personalize the app for you.
+                        </Text>
+                    </View>
+
+                    <TextInput
+                        ref={inputRef}
+                        style={styles.input}
+                        value={name}
+                        onChangeText={setName}
+                        placeholder="Enter your name"
+                        placeholderTextColor="#9CA3AF"
+                        autoCapitalize="words"
+                        autoComplete="name"
+                        textContentType="name"
+                        returnKeyType="done"
+                        maxLength={50}
+                        onSubmitEditing={handleContinue}
+                    />
+
+                    <TouchableOpacity
+                        style={[
+                            styles.continueButton,
+                            name.trim().length === 0 && styles.continueButtonDim,
+                        ]}
+                        activeOpacity={0.85}
+                        onPress={handleContinue}
+                    >
+                        <Text style={styles.continueText}>Continue</Text>
+                    </TouchableOpacity>
+                </View>
+            </KeyboardStickyView>
+        </View>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        paddingHorizontal: scale(24),
-        paddingTop: scale(100),
+        backgroundColor: '#FFFFFF',
     },
-    dots: {
-        flexDirection: 'row',
-        justifyContent: 'center',
-        gap: scale(6),
-        marginBottom: scale(0),
+    image: {
+        width: '100%',
+        flex: 1,
     },
-    dotInactive: {
-        width: scale(8),
-        height: scale(8),
-        borderRadius: scale(4),
-        backgroundColor: '#D6E3D9',
-    },
-    dotActive: {
-        width: scale(22),
-        height: scale(8),
-        borderRadius: scale(4),
-        backgroundColor: COLORS.dark,
-    },
-    content: {
-        alignItems: 'center',
-        justifyContent: 'center',
-        paddingBottom: scale(200),
-        marginTop: vScale(80),
-    },
-    avatarWrap: {
-        width: scale(140),
-        height: scale(140),
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginBottom: scale(28),
-    },
-    ringOuter: {
-        position: 'absolute',
-        width: scale(140),
-        height: scale(140),
-        borderRadius: scale(70),
-        borderWidth: 1,
-        borderStyle: 'dashed',
-        borderColor: COLORS.ring,
-    },
-    ringInner: {
-        position: 'absolute',
-        width: scale(112),
-        height: scale(112),
-        borderRadius: scale(56),
-        borderWidth: 1,
-        borderColor: '#E4EDE6',
-    },
-    avatarCircle: {
-        width: scale(88),
-        height: scale(88),
-        borderRadius: scale(44),
-        backgroundColor: '#EAF1EA',
-        alignItems: 'center',
-        justifyContent: 'center',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: scale(4) },
-        shadowOpacity: 0.08,
-        shadowRadius: scale(10),
-        elevation: 2,
-    },
-    avatarInitial: {
-        fontSize: fs(34),
-        fontWeight: '700',
-        color: COLORS.dark,
+    belowContainer: {
+        gap: scale(20),
+        backgroundColor: '#FFFFFF',
+        paddingTop: scale(8),
     },
     title: {
-        fontSize: fs(26),
-        fontWeight: '700',
-        color: COLORS.dark,
-        textAlign: 'center',
-        marginBottom: scale(8),
+        color: '#1B3B36',
+        fontSize: fs(35),
+        lineHeight: fs(60),
         fontFamily: 'Aeonik-Medium',
+        textAlign: 'center',
     },
     subtitle: {
-        fontSize: fs(15),
-        color: COLORS.gray,
+        fontSize: fs(16),
+        fontFamily: 'Aeonik-Regular',
+        color: '#6B7280',
+        width: '92%',
+        alignSelf: 'center',
         textAlign: 'center',
-        lineHeight: fs(22),
-        marginBottom: scale(40),
-        paddingHorizontal: scale(20),
-    },
-    inputWrap: {
-        width: '100%',
-        alignItems: 'center',
-    },
-    inputRow: {
-        width: '100%',
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: scale(12),
     },
     input: {
-        flex: 1,
-        fontSize: fs(22),
-        fontWeight: '600',
-        color: COLORS.dark,
-        textAlign: 'center',
-        paddingVertical: scale(10),
-    },
-    underlineTrack: {
-        width: '180%',
-        height: scale(2),
-        alignItems: 'center',
-    },
-    underlineFill: {
-        height: scale(2),
-        borderRadius: scale(1),
-    },
-    fab: {
-        width: scale(40),
-        height: scale(40),
-        borderRadius: scale(20),
-        backgroundColor: COLORS.dark,
-        alignItems: 'center',
-        justifyContent: 'center',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: scale(3) },
-        shadowOpacity: 0.15,
-        shadowRadius: scale(6),
-        elevation: 3,
-        marginRight: scale(24),
-    },
-    fabDisabled: {
-        backgroundColor: '#B7C4BB',
-        shadowOpacity: 0,
-        elevation: 0,
-    },
-    PlaceHolderText: {
-        position: 'absolute',
-        left: 0,
-        right: 0,
-        fontSize: fs(22),
-        color: COLORS.gray,
-        textAlign: 'center',
-        paddingVertical: scale(10),
+        width: '90%',
+        alignSelf: 'center',
+        height: vScale(50),
+        backgroundColor: '#F0F2F7',
+        borderRadius: scale(30),
+        paddingHorizontal: scale(24),
+        color: '#1B3B36',
         fontFamily: 'Aeonik-Medium',
+        fontSize: fs(18)
+    },
+    continueButton: {
+        width: '90%',
+        alignSelf: 'center',
+        borderRadius: scale(30),
+        backgroundColor: '#0D483F',
+        paddingVertical: scale(18),
+    },
+    continueButtonDim: {
+        opacity: 0.5,
+    },
+    continueText: {
+        textAlign: 'center',
+        fontFamily: 'Aeonik-Medium',
+        color: '#FFFFFF',
+        fontSize: fs(20),
     },
 });
+
+export default NameInputScreen

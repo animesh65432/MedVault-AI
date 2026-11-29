@@ -1,10 +1,9 @@
 import { OnboardingContext } from '@/context';
 import { fs } from '@/utils/fs';
 import { scale } from '@/utils/scale';
+import { MaterialIcons } from '@expo/vector-icons';
 import React, { useContext } from 'react';
-import { Image, StyleSheet, Text, View } from "react-native";
-import { SwipeButton } from 'react-native-expo-swipe-button';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import ClockSvg from "../../../assets/images/alarm-clock.svg";
 
 
@@ -25,33 +24,15 @@ const StepFour: React.FC = () => {
                     height="70%"
                     preserveAspectRatio="xMidYMid meet"
                 />
-                <SwipeButton
-                    titleStyle={styles.buttonTittle}
-                    circleSize={scale(64)}
-                    circleBackgroundColor="#D9F99D"
-                    borderRadius={scale(180)}
-                    Icon={
-                        <MaterialIcons
-                            name="arrow-forward"
-                            size={scale(26)}
-                            color="#0D483F"
-                        />
-                    }
-                    title="Swipe to get started"
-                    underlayTitle="Welcome to MedVault AI"
-                    underlayTitleStyle={{
-                        color: "#FFFFFF",
-                        fontSize: scale(14),
-                        fontWeight: "600",
-                    }}
-                    containerStyle={{
-                        backgroundColor: "#0D483F",
-                        borderRadius: scale(180),
-                    }}
-                    onComplete={() => {
-                        setOnboardingCompleteAndCache(true)
-                    }}
-                />
+                <TouchableOpacity
+                    style={styles.button}
+                    activeOpacity={0.85}
+                    onPress={() => setOnboardingCompleteAndCache(true)}
+                >
+                    <Text style={styles.buttonText}>Get Started</Text>
+
+                    <MaterialIcons name="arrow-forward" size={scale(22)} color="white" />
+                </TouchableOpacity>
             </View>
         </View>
     )
@@ -80,14 +61,6 @@ const styles = StyleSheet.create({
         fontFamily: 'Aeonik-Medium',
         marginBottom: scale(24),
     },
-    button: {
-        backgroundColor: '#1B3B36',
-        padding: scale(14),
-        borderRadius: scale(50),
-        alignItems: 'center',
-        justifyContent: 'center',
-        alignSelf: 'flex-end',
-    },
     buttonTittle: {
         fontFamily: "Aeonik-Medium",
         color: "#FFFFFF"
@@ -102,6 +75,35 @@ const styles = StyleSheet.create({
         fontSize: scale(15),
         lineHeight: scale(23),
         textAlign: "center",
+    },
+    button: {
+        width: "90%",
+        alignSelf: "center",
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: scale(12),
+        padding: scale(20),
+        borderRadius: scale(30),
+        backgroundColor: "#0D483F",
+        elevation: 4,
+        shadowColor: "#0D483F",
+        shadowOpacity: 0.25,
+        shadowRadius: 10,
+        shadowOffset: { width: 0, height: 4 },
+    },
+    buttonText: {
+        color: "#FFFFFF",
+        fontSize: fs(22),
+        fontFamily: "Aeonik-Medium",
+    },
+    arrowCircle: {
+        width: scale(30),
+        height: scale(30),
+        borderRadius: scale(15),
+        backgroundColor: "#D9F99D",
+        alignItems: "center",
+        justifyContent: "center",
     },
 });
 
