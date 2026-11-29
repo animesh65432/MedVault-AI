@@ -5,13 +5,15 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity } from 'react-native';
 
 type Props = {
     SuggestedQuestions: string[];
+    IsLoading: boolean;
     setMessage: React.Dispatch<React.SetStateAction<string>>
 }
 
-const SuggestedQuestions: React.FC<Props> = ({ setMessage, SuggestedQuestions }) => {
-    if (!SuggestedQuestions || SuggestedQuestions.length === 0) {
+const SuggestedQuestions: React.FC<Props> = ({ setMessage, SuggestedQuestions, IsLoading }) => {
+    if (!SuggestedQuestions || SuggestedQuestions.length === 0 || IsLoading) {
         return null;
     }
+
     return (
         <ScrollView
             horizontal

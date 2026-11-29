@@ -12,7 +12,7 @@ const Header: React.FC = () => {
         <View style={styles.Container}>
             <Image
                 style={styles.image}
-                source={require("../../../../assets/images/app-icon.png")}
+                source={require("../../../../assets/images/icon.png")}
                 resizeMode="cover"
             />
             <View style={styles.titleAndSubtitle}>

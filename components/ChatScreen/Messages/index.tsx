@@ -69,6 +69,7 @@ const Messages: React.FC<Props> = ({ setMessage, SuggestedQuestions, AllMessageL
                 <SuggestedQuestionsComponent
                     SuggestedQuestions={SuggestedQuestions}
                     setMessage={setMessage}
+                    IsLoading={IsLoading}
                 />
             }
         />

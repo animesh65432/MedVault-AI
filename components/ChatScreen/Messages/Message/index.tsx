@@ -40,7 +40,7 @@ const Message: React.FC<Props> = ({ isAwaitingReply, item }) => {
             {isAwaitingReply ? (
                 <View style={style.aiRow}>
                     <Image
-                        source={require('../../../../assets/images/app-icon.png')}
+                        source={require('../../../../assets/images/icon.png')}
                         style={style.logo}
                         resizeMode="contain"
                     />

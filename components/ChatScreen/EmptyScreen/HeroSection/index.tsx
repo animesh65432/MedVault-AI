@@ -1,5 +1,6 @@
 import { UserNameContext } from '@/context/UserName'
 import { fs } from '@/utils/fs'
+import { getFirstName } from '@/utils/getFirstName'
 import { vScale } from '@/utils/vScale'
 import React, { useContext } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -12,7 +13,7 @@ const HeroSection: React.FC = () => {
             style={styles.Container}
             entering={SlideInRight.duration(500)}
         >
-            <Text style={styles.title}>Hello,{userName}!👋</Text>
+            <Text style={styles.title}>Hello,{getFirstName(userName)}!👋</Text>
             <View>
                 <Text style={styles.subtitle}>How can i help with your</Text>
                 <Text style={styles.subtitle}>health today?</Text>

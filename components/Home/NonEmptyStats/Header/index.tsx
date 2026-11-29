@@ -1,6 +1,7 @@
 import UserIcon from '@/components/UserIcon';
 import { UserNameContext } from '@/context/UserName';
 import { fs } from '@/utils/fs';
+import { getFirstName } from '@/utils/getFirstName';
 import { scale } from '@/utils/scale';
 import { vScale } from '@/utils/vScale';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -15,20 +16,6 @@ type Props = {
 const Header: React.FC<Props> = ({ remindersCount }) => {
     const router = useRouter();
     const { userName } = useContext(UserNameContext);
-
-    const getFirstName = (name: string, maxLength = 20): string => {
-        const firstName = name.trim().split(/\s+/)[0] ?? '';
-
-        if (!firstName) return '';
-
-        const formatted =
-            firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
-
-        return formatted.length > maxLength
-            ? `${formatted.slice(0, maxLength - 1)}…`
-            : formatted;
-    };
-
 
     return (
         <View style={styles.container}>

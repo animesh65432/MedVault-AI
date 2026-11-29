@@ -25,7 +25,12 @@ const Chat: React.FC<Props> = ({ conversation }) => {
                     color="#085f27"
                 />
                 <View style={styles.Col}>
-                    <Text style={styles.title}>{conversation.Name}</Text>
+                    <Text
+                        style={styles.title}
+                        numberOfLines={1}
+                    >
+                        {conversation.Name}
+                    </Text>
                     <Text style={styles.dateText}>{formatDate(conversation.CreatedAt)}</Text>
                 </View>
             </View>
@@ -58,6 +63,7 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         gap: scale(10),
+        width: "90%"
     },
     dateText: {
         fontFamily: "Aeonik-Regular",
@@ -67,7 +73,6 @@ const styles = StyleSheet.create({
         display: "flex",
         flexDirection: "column",
         gap: vScale(3),
-        width: "60%"
     }
 })
 

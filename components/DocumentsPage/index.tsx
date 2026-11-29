@@ -1,11 +1,9 @@
-import { COLORS } from "@/app/(tabs)/_layout";
 import ChatBotAI from "@/components/ChatBotAI";
 import Documents from "@/components/Documents";
 import DocumentsSkeleton from "@/components/DocumentsSkeleton";
 import { delete_documents, GetDocuments } from "@/db/document";
 import { DocumentRow } from "@/types";
 import { formatDate } from "@/utils/formatDate";
-import { scale } from "@/utils/scale";
 import { shareDocuments } from "@/utils/shareDocuments";
 import { vScale } from "@/utils/vScale";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
@@ -139,20 +137,6 @@ const DocumentsPage: React.FC<Props> = ({ tableName }) => {
     );
 
     useEffect(() => {
-        navigation.setOptions({
-            tabBarStyle: selectionMode
-                ? { display: "none" }
-                : styles.tabBar,
-        });
-
-        return () => {
-            navigation.setOptions({
-                tabBarStyle: styles.tabBar,
-            });
-        }
-    }, [selectionMode]);
-
-    useEffect(() => {
         if (tableName === "Records") {
             setActiveTab("Records")
         }
@@ -276,25 +260,6 @@ const styles = StyleSheet.create({
         fontSize: 14,
         fontFamily: "Aeonik-Medium",
         color: "#23423B",
-    },
-    tabBar: {
-        position: 'absolute',
-        height: vScale(75),
-        paddingTop: vScale(10),
-        paddingBottom: vScale(10),
-        width: '70%',
-        bottom: vScale(80),
-        alignSelf: 'center',
-        borderRadius: scale(50),
-        backgroundColor: COLORS.background,
-        borderWidth: 1,
-        borderColor: COLORS.border,
-        overflow: 'hidden',
-        elevation: 8,
-        display: 'flex',
-        flexDirection: 'row',
-        justifyContent: 'space-around',
-        marginHorizontal: scale(55),
     }
 });
 

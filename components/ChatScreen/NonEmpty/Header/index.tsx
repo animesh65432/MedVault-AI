@@ -20,7 +20,7 @@ const Header: React.FC = () => {
                 />
                 <View style={styles.secondChild}>
                     <Image
-                        source={require("../../../../assets/images/app-icon.png")}
+                        source={require("../../../../assets/images/icon.png")}
                         style={styles.image}
                     />
                     <View>
