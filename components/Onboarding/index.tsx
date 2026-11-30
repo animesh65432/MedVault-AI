@@ -2,7 +2,9 @@ import { OnboardingContext } from '@/context';
 import React, { useContext, useRef } from 'react';
 import { ImageBackground, StyleSheet, View } from 'react-native';
 import Onboarding from 'react-native-onboarding-swiper';
+import GetStarted from './GetStarted';
 import Intro from "./Intro";
+import StepFive from './StepFive';
 import StepFour from './StepFour';
 import StepOne from './StepOne';
 import StepThree from './StepThree';
@@ -56,10 +58,23 @@ const OnboardingScreen: React.FC = () => {
                         image: <View />,
                         title: <StepThree skipToNextPage={skipToNextPage} />,
                         subtitle: '',
-                    }, {
+                    },
+                    {
                         backgroundColor: 'transparent',
                         image: <View />,
-                        title: <StepFour />,
+                        title: <StepFour skipToNextPage={skipToNextPage} />,
+                        subtitle: '',
+                    },
+                    {
+                        backgroundColor: 'transparent',
+                        image: <View />,
+                        title: <StepFive skipToNextPage={skipToNextPage} />,
+                        subtitle: '',
+                    },
+                    {
+                        backgroundColor: 'transparent',
+                        image: <View />,
+                        title: <GetStarted />,
                         subtitle: '',
                     }
                 ]}

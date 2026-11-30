@@ -76,7 +76,7 @@ const Steps: React.FC = () => {
                 {STEPS.map((step) => (
                     <View key={step.label} style={styles.tile}>
                         <View style={[styles.iconCircle, { backgroundColor: step.bg }]}>
-                            {step.renderIcon(step.color, scale(16))}
+                            {step.renderIcon(step.color, scale(24))}
                         </View>
                         <Text style={styles.tileLabel} numberOfLines={1}>
                             {step.label}
@@ -99,12 +99,12 @@ const styles = StyleSheet.create({
         gap: vScale(4)
     },
     title: {
-        fontSize: scale(18),
+        fontSize: scale(22),
         fontFamily: "Aeonik-Medium",
         color: "#0D483F"
     },
     description: {
-        fontSize: scale(14),
+        fontSize: scale(13),
         fontFamily: "Aeonik-Medium",
         color: "#7A7A6E"
     },

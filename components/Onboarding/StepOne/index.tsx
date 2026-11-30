@@ -23,16 +23,6 @@ const StepOne: React.FC<Props> = ({ skipToNextPage }) => {
                 <Text style={styles.title}>
                     All your medical documents in one secure place.
                 </Text>
-                <TouchableOpacity
-                    onPress={skipToNextPage}
-                    style={styles.button}
-                >
-                    <MaterialIcons
-                        name="arrow-forward-ios"
-                        size={fs(30)}
-                        color="#FFFFFF"
-                    />
-                </TouchableOpacity>
             </View>
             <View style={styles.illustration}>
                 <FileSearch
@@ -41,6 +31,16 @@ const StepOne: React.FC<Props> = ({ skipToNextPage }) => {
                     preserveAspectRatio="xMidYMid meet"
                 />
             </View>
+            <TouchableOpacity
+                onPress={skipToNextPage}
+                style={styles.button}
+            >
+                <MaterialIcons
+                    name="arrow-forward-ios"
+                    size={fs(30)}
+                    color="#FFFFFF"
+                />
+            </TouchableOpacity>
         </View>
     );
 };
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
         color: '#1B3B36',
         fontSize: fs(50),
         fontFamily: 'Aeonik-Medium',
-        lineHeight: fs(50),
+        lineHeight: fs(60),
     },
     illustration: {
         flex: 1,

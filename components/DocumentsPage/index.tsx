@@ -6,7 +6,7 @@ import { DocumentRow } from "@/types";
 import { formatDate } from "@/utils/formatDate";
 import { shareDocuments } from "@/utils/shareDocuments";
 import { vScale } from "@/utils/vScale";
-import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import { useFocusEffect } from "@react-navigation/native";
 import { useSQLiteContext } from "expo-sqlite";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Animated, LayoutChangeEvent, StyleSheet, Text, View } from "react-native";
@@ -25,7 +25,6 @@ type Props = {
 
 const DocumentsPage: React.FC<Props> = ({ tableName }) => {
     const db = useSQLiteContext();
-    const navigation = useNavigation();
     const [activeTab, setActiveTab] = useState<TypeTabs>("Documents");
     const [selectedIds, setSelectedIds] = useState<number[]>([]);
     const [CurrentDate, SetCurrentDate] = useState<string>("");

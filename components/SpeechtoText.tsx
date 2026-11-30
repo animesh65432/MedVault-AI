@@ -14,9 +14,10 @@ type Props = {
     setVisible: React.Dispatch<React.SetStateAction<boolean>>;
     setSearchQuery: React.Dispatch<React.SetStateAction<string>>;
     searchQuery: string;
+    addRecentSerchOrNot: boolean
 };
 
-const SpeechtoText: React.FC<Props> = ({ searchQuery, visible, setVisible, setSearchQuery }) => {
+const SpeechtoText: React.FC<Props> = ({ searchQuery, visible, setVisible, setSearchQuery, addRecentSerchOrNot }) => {
     const { addRecentSearch } = useContext(RecentSearchContext);
     const [recognizing, setRecognizing] = useState(false);
 
@@ -30,7 +31,7 @@ const SpeechtoText: React.FC<Props> = ({ searchQuery, visible, setVisible, setSe
     useSpeechRecognitionEvent("result", (event) => {
         const transcript = event.results[0]?.transcript ?? "";
         setSearchQuery(transcript);
-        if (event.isFinal && transcript.trim()) {
+        if (event.isFinal && transcript.trim() && addRecentSerchOrNot) {
             addRecentSearch(transcript.trim());
         }
     });
@@ -63,8 +64,6 @@ const SpeechtoText: React.FC<Props> = ({ searchQuery, visible, setVisible, setSe
             ExpoSpeechRecognitionModule.abort();
         };
     }, [visible]);
-
-    console.log(searchQuery.length, "hey")
 
     return (
         <Modal

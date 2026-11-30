@@ -6,8 +6,8 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons'
 
 type Props = {
     skipToNextPage: () => void
-
 }
+
 const Intro: React.FC<Props> = ({ skipToNextPage }) => {
     return (
         <View style={styles.container}>
@@ -17,20 +17,27 @@ const Intro: React.FC<Props> = ({ skipToNextPage }) => {
                 resizeMode="cover"
             />
             <View>
-                <Text style={styles.title}>Health records,</Text>
-                <Text style={styles.title}>finally</Text>
+                <Text
+                    style={styles.title}
+                >
+                    Health records,
+                </Text>
+                <Text
+                    style={styles.title}
+                >
+                    finally
+                </Text>
                 <View style={styles.BelowContainer}>
-                    <Text style={styles.title}>organized</Text>
-                    <TouchableOpacity
-                        style={styles.button}
-                        onPress={skipToNextPage}
+                    <Text
+                        style={styles.title}
                     >
-                        <MaterialIcons
-                            name="arrow-forward-ios"
-                            size={fs(30)}
-                            color="#FFFFFF"
-                        />
-                    </TouchableOpacity>
+                        organized
+                    </Text>
+                    <View >
+                        <TouchableOpacity style={styles.button} onPress={skipToNextPage}>
+                            <MaterialIcons name="arrow-forward-ios" size={fs(30)} color="#FFFFFF" />
+                        </TouchableOpacity>
+                    </View>
                 </View>
             </View>
         </View>

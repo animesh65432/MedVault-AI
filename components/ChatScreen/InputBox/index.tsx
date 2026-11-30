@@ -1,7 +1,8 @@
+import SpechtoText from "@/components/SpeechtoText";
 import { scale } from '@/utils/scale';
 import { vScale } from '@/utils/vScale';
-import Ionicons from '@expo/vector-icons/Ionicons';
-import React from 'react';
+import { Feather, Ionicons } from '@expo/vector-icons';
+import React, { useState } from 'react';
 import {
     Pressable,
     StyleSheet,
@@ -16,6 +17,7 @@ type Props = {
 }
 
 const InputBox: React.FC<Props> = ({ message, setMessage, handleSendMessage }) => {
+    const [visible, setVisible] = useState(false);
     return (
         <View style={styles.Container}>
             <View style={styles.TextInputContainer}>
@@ -30,6 +32,12 @@ const InputBox: React.FC<Props> = ({ message, setMessage, handleSendMessage }) =
                 />
 
                 <View style={styles.BottomContainer}>
+                    <Feather
+                        name="mic"
+                        size={scale(24)}
+                        color="#0D483F"
+                        onPress={() => setVisible(true)}
+                    />
                     <Pressable
                         style={[
                             styles.SendButton,
@@ -48,7 +56,16 @@ const InputBox: React.FC<Props> = ({ message, setMessage, handleSendMessage }) =
                         />
                     </Pressable>
                 </View>
-
+                {
+                    visible &&
+                    <SpechtoText
+                        visible={visible}
+                        setVisible={setVisible}
+                        searchQuery={message}
+                        setSearchQuery={setMessage}
+                        addRecentSerchOrNot={false}
+                    />
+                }
             </View>
         </View>
     )

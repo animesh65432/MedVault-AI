@@ -20,15 +20,15 @@ const StepThree: React.FC<Props> = ({ skipToNextPage }) => {
                 accessibilityLabel="MedVault logo"
             />
 
+            <Text style={styles.title}>Ask your health documents</Text>
+
             <View style={styles.illustration}>
                 <ChatBotAISvg
                     width="100%"
-                    height="100%"
+                    height="80%"
                     preserveAspectRatio="xMidYMid meet"
                 />
             </View>
-
-            <Text style={styles.title}>Ask your health documents</Text>
 
             <TouchableOpacity
                 onPress={skipToNextPage}
@@ -46,7 +46,6 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         paddingHorizontal: scale(15),
-        paddingBottom: scale(24),
     },
     logo: {
         width: scale(80),
@@ -63,7 +62,6 @@ const styles = StyleSheet.create({
         lineHeight: fs(60),
         fontFamily: 'Aeonik-Medium',
         marginBottom: scale(24),
-        marginTop: vScale(20),
     },
     button: {
         backgroundColor: '#1B3B36',
@@ -72,6 +70,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         alignSelf: 'flex-end',
+        marginTop: vScale(0)
     },
 });
 
