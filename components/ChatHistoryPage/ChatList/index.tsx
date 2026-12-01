@@ -1,10 +1,11 @@
 import { GetAllChatTitles } from '@/db/Chat';
 import { RecentCoversation } from '@/types';
+import { fs } from '@/utils/fs';
 import { vScale } from '@/utils/vScale';
 import { useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { FlatList, Text } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 import Chat from './Chat';
 import ChatSkeleton from './Skeleton';
 
@@ -76,14 +77,34 @@ const ChatList: React.FC<Props> = ({ query }) => {
                 isLoading ? (
                     <ChatSkeleton count={8} />
                 ) : (
-                    <Text style={{ textAlign: 'center', marginTop: vScale(20) }}>
-                        {debouncedQuery ? 'No chats match your search' : 'No chats yet'}
-                    </Text>
+                    <View style={styles.EmptyContainer}>
+                        <Text style={styles.emptyText}>
+                            {debouncedQuery ? 'No chats match your search' : 'No chats yet'}
+                        </Text>
+                    </View>
                 )
             }
             ListFooterComponent={isLoadingMore ? <ChatSkeleton count={2} /> : null}
         />
     );
 };
+
+const styles = StyleSheet.create({
+    EmptyContainer: {
+        flex: 1,
+        display: 'flex',
+        flexDirection: "row",
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginTop: vScale(200),
+    },
+    emptyText: {
+        textAlign: 'center',
+        marginTop: "auto",
+        fontSize: fs(30),
+        color: '#0D483F',
+        fontFamily: 'Aeonik-Medium'
+    },
+});
 
 export default ChatList;

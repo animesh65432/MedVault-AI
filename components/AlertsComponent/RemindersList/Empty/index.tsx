@@ -1,8 +1,7 @@
 import { fs } from "@/utils/fs"
 import { vScale } from "@/utils/vScale"
-import { Entypo } from "@expo/vector-icons"
 import React from "react"
-import { StyleSheet, Text, View } from "react-native"
+import { Image, StyleSheet, Text, View } from "react-native"
 
 const Empty: React.FC = () => {
     return (
@@ -10,10 +9,10 @@ const Empty: React.FC = () => {
             <View
                 style={styles.IconContainer}
             >
-                <Entypo
-                    name="calendar"
-                    size={vScale(35)}
-                    color="#0D483F"
+                <Image
+                    style={styles.image}
+                    resizeMode="contain"
+                    source={require("../../../../assets/images/reminder.png")}
                 />
                 <Text style={styles.text}>No Upcoming Alerts </Text>
             </View>
@@ -34,9 +33,11 @@ const styles = StyleSheet.create({
     },
     IconContainer: {
         display: "flex",
-        flexDirection: "row",
-        alignItems: "center",
-        gap: vScale(15)
+        flexDirection: "column",
+    },
+    image: {
+        width: vScale(250),
+        height: vScale(100)
     }
 })
 export default Empty

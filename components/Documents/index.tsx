@@ -1,18 +1,22 @@
 import DocumentsSkeleton from "@/components/DocumentsSkeleton";
 import { DocumentRow } from "@/types";
+import { fs } from "@/utils/fs";
 import { scale } from "@/utils/scale";
 import { vScale } from "@/utils/vScale";
-import AntDesign from "@expo/vector-icons/AntDesign";
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import React, { useCallback, useRef } from "react";
 import {
     Animated,
     FlatList,
+    Image,
     NativeScrollEvent,
     NativeSyntheticEvent,
     StyleSheet,
     Text,
+    TouchableOpacity,
     View,
-    ViewToken,
+    ViewToken
 } from "react-native";
 import Document from "./Document";
 
@@ -42,6 +46,7 @@ const Documents: React.FC<Props> = ({
     selectedIds,
     setSelectedIds
 }) => {
+    const router = useRouter();
     const onViewableItemsChanged = useRef(
         ({ viewableItems }: { viewableItems: ViewToken<DocumentRow>[] }) => {
             const top = viewableItems[0];
@@ -76,8 +81,19 @@ const Documents: React.FC<Props> = ({
         return (
             <View style={styles.emptyContainer}>
                 <View style={styles.emptyContent}>
-                    <AntDesign name="folder" size={scale(34)} color="#082e28" />
-                    <Text style={styles.emptyText}>No documents yet</Text>
+                    <Image
+                        source={require('../../assets/images/Document.png')}
+                        style={styles.image}
+                    />
+                    <Text style={styles.emptyText}>No documents Found</Text>
+                    <TouchableOpacity
+                        style={styles.button}
+                        activeOpacity={0.85}
+                        onPress={() => router.push("/UploadModal")}
+                    >
+                        <Ionicons name="add" size={fs(20)} color="white" />
+                        <Text style={styles.buttonText}>Upload Document</Text>
+                    </TouchableOpacity>
                 </View>
             </View>
         );
@@ -126,12 +142,31 @@ const styles = StyleSheet.create({
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        gap: scale(10)
+        gap: scale(2)
     },
     emptyText: {
         fontFamily: "Aeonik-Medium",
-        fontSize: scale(22),
-        color: "black",
+        fontSize: fs(22),
+        color: "#23423B",
+    },
+    image: {
+        width: scale(120),
+        height: vScale(100)
+    },
+    button: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: scale(6),
+        backgroundColor: "#23423B",
+        borderRadius: scale(30),
+        paddingVertical: vScale(12),
+        paddingHorizontal: scale(24),
+        marginTop: vScale(15)
+    },
+    buttonText: {
+        color: "white",
+        fontFamily: "Aeonik-Medium",
+        fontSize: fs(18),
     },
 });
 

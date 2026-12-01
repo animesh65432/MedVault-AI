@@ -58,6 +58,7 @@ export default function TabLayout() {
           activeContent: COLORS.active,
           inactiveContent: COLORS.inactive,
         }}
+        maxWidth={scale(300)}
       />}
     >
       <Tabs.Screen

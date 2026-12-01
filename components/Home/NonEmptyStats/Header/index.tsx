@@ -4,10 +4,9 @@ import { fs } from '@/utils/fs';
 import { getFirstName } from '@/utils/getFirstName';
 import { scale } from '@/utils/scale';
 import { vScale } from '@/utils/vScale';
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import React, { useContext } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 type Props = {
     remindersCount: number;
@@ -32,10 +31,9 @@ const Header: React.FC<Props> = ({ remindersCount }) => {
                         style={styles.dotIcon}
                     /> : null
                 }
-                <Ionicons
-                    name="notifications"
-                    size={scale(18)}
-                    color="#0D483F"
+                <Image
+                    source={require('../../../../assets/images/reminder.png')}
+                    style={styles.logo}
                 />
             </TouchableOpacity>
         </View>
@@ -68,8 +66,8 @@ const styles = StyleSheet.create({
     },
     NotificationIconContainer: {
         backgroundColor: "#e7e7e4",
-        padding: scale(9),
-        borderRadius: scale(16),
+        padding: scale(3),
+        borderRadius: scale(22),
         display: 'flex',
         justifyContent: "center",
         alignItems: "center",
@@ -82,7 +80,11 @@ const styles = StyleSheet.create({
         width: scale(8),
         height: scale(8),
         borderRadius: scale(4),
-        backgroundColor: "#0D483F"
+        backgroundColor: "#d80d28"
+    },
+    logo: {
+        width: scale(35),
+        height: vScale(35)
     }
 })
 export default Header
