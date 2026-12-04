@@ -3,6 +3,30 @@ import { Platform } from 'react-native';
 const tintColorLight = '#0a7ea4';
 const tintColorDark = '#fff';
 
+export const C = {
+  bg: '#F3F1E8',
+  paper: '#FFFEFA',
+  sheet: '#FBF8EE',
+  ink: '#13241D',
+  muted: '#5A6A62',
+  line: '#E0DACA',
+  brand: '#173A30',
+  brand2: '#21503F',
+  onBrand: '#F4F8E6',
+  lime: '#D6EC6A',
+  soft: '#E6EEDF',
+  hi: '#B3261E',
+  lo: '#1F5EA8',
+  warn: '#8A5300',
+  warnBg: '#FFF4D6',
+  okBg: '#DCEFD9',
+  ok: '#1D5A34',
+  stopBg: '#F3E1DF',
+  allergyBg: '#FBE9E7',
+  allergy: '#7D221C',
+  scrim: 'rgba(11,19,15,0.55)',
+};
+
 export const Colors = {
   light: {
     text: '#11181C',

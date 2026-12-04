@@ -89,6 +89,7 @@ const InputBox: React.FC<Props> = ({ showResults, searchQuery, setSearchQuery })
                     setVisible={setShowModelSpeechToText}
                     setSearchQuery={setSearchQuery}
                     searchQuery={searchQuery}
+                    addRecentSerchOrNot={true}
                 />
             }
         </View>

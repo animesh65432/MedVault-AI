@@ -94,3 +94,25 @@ export const Placehodlers = [
     "Search by Record"
 ]
 
+export const Steps = [
+    {
+        title: "Every paper , in one place",
+        subtitle: "Store prescriptions, lab reports and bills safely, and find them in seconds.",
+        path: require("../assets/images/document.png")
+    },
+    {
+        title: "Ask your health documents.",
+        subtitle: "Chat with your records and get simple answers, in your language.",
+        path: require("../assets/images/ai-chat.png")
+    },
+    {
+        title: "Stay on top of your medicines.",
+        subtitle: "Set reminders so you never miss a dose or a refill.",
+        path: require("../assets/images/alarm-clock.png")
+    },
+    {
+        title: "A clearer picture of your health, for every visit.",
+        subtitle: "Generate a quick summary to share with your doctor.",
+        path: require("../assets/images/doctors-orders.png")
+    },
+];

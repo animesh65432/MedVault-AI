@@ -12,3 +12,4 @@ export const RedirectToTable = (tableName: string): "/Documents" | "/Search" | "
             return "/";
     }
 };
+

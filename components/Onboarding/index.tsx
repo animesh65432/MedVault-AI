@@ -1,91 +1,67 @@
 import { OnboardingContext } from '@/context';
-import React, { useContext, useRef } from 'react';
-import { ImageBackground, StyleSheet, View } from 'react-native';
-import Onboarding from 'react-native-onboarding-swiper';
-import GetStarted from './GetStarted';
-import Intro from "./Intro";
-import StepFive from './StepFive';
-import StepFour from './StepFour';
-import StepOne from './StepOne';
-import StepThree from './StepThree';
-import StepTwo from './StepTwo';
+import { Steps } from "@/utils/constants";
+import React, { useContext, useRef, useState } from 'react';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import BelowNavbar from './BelowNavbar';
+import Navbar from './Navbar';
+import Step from './Step';
 
 const OnboardingScreen: React.FC = () => {
-    const onboardingRef = useRef<Onboarding>(null);
+    const ref = useRef<ScrollView>(null);
+    const { width } = useWindowDimensions();
+    const [page, setpage] = useState(0);
     const { setOnboardingCompleteAndCache } = useContext(OnboardingContext);
+    const last = page === Steps.length - 1;
+
+    const goNext = (n: number) => {
+        ref.current?.scrollTo({ x: n * width, animated: true });
+        setpage(n);
+    };
 
     const finishOnboarding = async () => {
         await setOnboardingCompleteAndCache(true);
     };
 
-    const skipToNextPage = () => {
-        onboardingRef.current?.goNext();
+
+    const next = () => {
+        goNext(page + 1)
     };
 
     return (
-        <ImageBackground
-            style={styles.container}
-            resizeMode="cover"
-            source={require('../../assets/images/backgroundImage.png')}
-        >
-            <Onboarding
-                ref={onboardingRef}
+        <View style={styles.container}>
+            <Navbar />
+            <ScrollView
+                style={styles.container}
+                horizontal
+                pagingEnabled
+                showsHorizontalScrollIndicator={false}
+                scrollEventThrottle={16}
+                ref={ref}
+            >
+                {Steps.map(({ title, subtitle, path }) => (
+                    <Step
+                        key={title}
+                        title={title}
+                        subtitle={subtitle}
+                        imagePath={path}
+                    />
+                ))}
+            </ScrollView>
+            <BelowNavbar
+                goTo={goNext}
+                onFinish={finishOnboarding}
                 onSkip={finishOnboarding}
-                onDone={finishOnboarding}
-                bottomBarHighlight={false}
-                bottomBarColor="transparent"
-                pages={[
-                    {
-                        backgroundColor: 'transparent',
-                        image: <View />,
-                        title: <Intro skipToNextPage={skipToNextPage} />,
-                        subtitle: '',
-                    },
-                    {
-                        backgroundColor: 'transparent',
-                        image: <View />,
-                        title: <StepOne skipToNextPage={skipToNextPage} />,
-                        subtitle: '',
-                    },
-                    {
-                        backgroundColor: 'transparent',
-                        image: <View />,
-                        title: <StepTwo skipToNextPage={skipToNextPage} />,
-                        subtitle: '',
-                    },
-                    {
-                        backgroundColor: 'transparent',
-                        image: <View />,
-                        title: <StepThree skipToNextPage={skipToNextPage} />,
-                        subtitle: '',
-                    },
-                    {
-                        backgroundColor: 'transparent',
-                        image: <View />,
-                        title: <StepFour skipToNextPage={skipToNextPage} />,
-                        subtitle: '',
-                    },
-                    {
-                        backgroundColor: 'transparent',
-                        image: <View />,
-                        title: <StepFive skipToNextPage={skipToNextPage} />,
-                        subtitle: '',
-                    },
-                    {
-                        backgroundColor: 'transparent',
-                        image: <View />,
-                        title: <GetStarted />,
-                        subtitle: '',
-                    }
-                ]}
+                last={last}
+                page={page}
             />
-        </ImageBackground>
+        </View>
     );
 };
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
+        backgroundColor: "#F3F1E8"
     }
 });
 
