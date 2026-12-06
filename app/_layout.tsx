@@ -1,7 +1,5 @@
-import { Onboarding } from "@/components";
 import AppSplash from "@/components/AppSplash";
 import ErrorBoundary from "@/components/ErrorBoundary";
-import NameInputScreen from "@/components/Onboarding/NameInputScreen";
 import { toastConfig } from "@/components/toastConfig";
 import { AlarmContext, AlarmProvider } from "@/context/Alarm";
 import { AttachmentDocumentsIdsProvider } from "@/context/AttachmentDocumentsIds";
@@ -10,7 +8,7 @@ import { NetworkProvider } from "@/context/Netwrok";
 import { OnboardingContext, OnboardingProvider } from "@/context/Onboarding";
 import { RecentSearchProvider } from "@/context/RecentSearch";
 import SelectedDocumentsProvider from "@/context/SelectedDocuments";
-import { UserNameContext, UserNameProvider } from "@/context/UserName";
+import { UserContext, UserProvider } from "@/context/User";
 import { migrateDbIfNeeded } from "@/db/database";
 import { registerForNotifications } from "@/utils/notifications";
 import { useFonts } from "expo-font";
@@ -49,7 +47,7 @@ SplashScreen.preventAutoHideAsync();
 
 function SplashOverlay() {
   const { isHydrated: onboardingHydrated } = useContext(OnboardingContext);
-  const { isHydrated: userNameHydrated } = useContext(UserNameContext);
+  const { isHydrated: userNameHydrated } = useContext(UserContext);
   const [done, setDone] = useState(false);
   const handleFinish = useCallback(() => setDone(true), []);
 
@@ -65,7 +63,7 @@ function SplashOverlay() {
 
 function RootLayoutContent() {
   const router = useRouter();
-  const { userName, OnChangeUserName, isHydrated: userNameHydrated } = useContext(UserNameContext);
+  const { userName, isHydrated: userNameHydrated, ProfileOnboardingComplete } = useContext(UserContext);
   const { OnChangeIsAlarmActive } = useContext(AlarmContext);
   const { IsonboardingComplete, isHydrated: onboardingHydrated } = useContext(OnboardingContext);
 
@@ -105,24 +103,14 @@ function RootLayoutContent() {
     return () => subscription.remove();
   }, [router]);
 
-  if (!onboardingHydrated || !userNameHydrated) {
-    return null;
-  }
-
-  if (!IsonboardingComplete) {
-    return <Onboarding />;
-  }
-
-  if (IsonboardingComplete && userName.length === 0) {
-    return (
-      <NameInputScreen
-        onContinue={async (name) => {
-          await OnChangeUserName(name);
-        }}
-        isActive={true}
-      />
-    );
-  }
+  useEffect(() => {
+    if (onboardingHydrated && !IsonboardingComplete) {
+      router.replace("/Onboarding");
+    }
+    else if (onboardingHydrated && IsonboardingComplete && !ProfileOnboardingComplete) {
+      router.replace("/Onboarding/profile");
+    }
+  }, [onboardingHydrated, IsonboardingComplete]);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -218,6 +206,10 @@ function RootLayoutContent() {
               gestureEnabled: true,
             }}
           />
+          <Stack.Screen
+            name="Onboarding"
+            options={{ animation: 'fade' }}
+          />
         </Stack>
       </PaperProvider>
     </GestureHandlerRootView>
@@ -251,7 +243,7 @@ export default function RootLayout() {
               <OnboardingProvider>
                 <SelectedDocumentsProvider>
                   <AlarmProvider>
-                    <UserNameProvider>
+                    <UserProvider>
                       <AttachmentDocumentsIdsProvider>
                         <ChatRoomProvider>
                           <RootLayoutContent />
@@ -262,7 +254,7 @@ export default function RootLayout() {
                           <StatusBar style="auto" />
                         </ChatRoomProvider>
                       </AttachmentDocumentsIdsProvider>
-                    </UserNameProvider>
+                    </UserProvider>
                   </AlarmProvider>
                 </SelectedDocumentsProvider>
               </OnboardingProvider>

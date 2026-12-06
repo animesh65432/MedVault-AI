@@ -1,5 +1,5 @@
 import { NetworkContext } from "@/context/Netwrok";
-import { UserNameContext } from "@/context/UserName";
+import { UserContext } from "@/context/User";
 import { GetRecentDocument, createChatRecord } from "@/db/Chat";
 import { runSqlRaw } from "@/db/document";
 import { insertChatMessage, loadChatMessages } from "@/db/message";
@@ -47,7 +47,7 @@ const ChatScreen: React.FC<Props> = ({ ChatId, currentDocument, documentId }) =>
     const { ExplainDocumentsWithAiReponse } = useExplainDocumentsWithAiReponse();
     const { GenralAiResponse } = useGenralAiResponse();
     const { MakeSuggestedQuestions } = useSuggestedQuestions()
-    const { userName } = useContext(UserNameContext)
+    const { userName } = useContext(UserContext)
     const { isOnline } = useContext(NetworkContext);
 
     async function fetchRecentDocument() {

@@ -1,4 +1,4 @@
-import { UserNameContext } from '@/context/UserName'
+import { UserContext } from '@/context/User'
 import { fs } from '@/utils/fs'
 import { getFirstName } from '@/utils/getFirstName'
 import { scale } from '@/utils/scale'
@@ -8,7 +8,7 @@ import { StyleSheet, Text, View } from 'react-native'
 import Animated from "react-native-reanimated"
 
 const Header: React.FC = () => {
-    const { userName } = useContext(UserNameContext)
+    const { userName } = useContext(UserContext)
     const [placeholder, setPlaceholder] = useState("")
     const fullPlaceholder = "safe in one private place.";
 

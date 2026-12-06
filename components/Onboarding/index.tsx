@@ -22,11 +22,6 @@ const OnboardingScreen: React.FC = () => {
         await setOnboardingCompleteAndCache(true);
     };
 
-
-    const next = () => {
-        goNext(page + 1)
-    };
-
     return (
         <View style={styles.container}>
             <Navbar />

@@ -1,4 +1,4 @@
-import { UserNameContext } from '@/context/UserName'
+import { UserContext } from '@/context/User'
 import { fs } from '@/utils/fs'
 import { scale } from '@/utils/scale'
 import { vScale } from '@/utils/vScale'
@@ -21,7 +21,7 @@ const formatMemberSince = (date: Date | null): string => {
 }
 
 const User: React.FC = () => {
-    const { userName, Created } = useContext(UserNameContext)
+    const { userName, Created } = useContext(UserContext)
 
     return (
         <View style={styles.AvatarContainer}>

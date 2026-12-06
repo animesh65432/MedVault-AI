@@ -1,4 +1,4 @@
-import { UserNameContext } from '@/context/UserName'
+import { UserContext } from '@/context/User'
 import { fs } from '@/utils/fs'
 import { getFirstName } from '@/utils/getFirstName'
 import { vScale } from '@/utils/vScale'
@@ -7,7 +7,7 @@ import { StyleSheet, Text, View } from 'react-native'
 import Animated, { SlideInRight } from 'react-native-reanimated'
 
 const HeroSection: React.FC = () => {
-    const { userName } = useContext(UserNameContext)
+    const { userName } = useContext(UserContext)
     return (
         <Animated.View
             style={styles.Container}

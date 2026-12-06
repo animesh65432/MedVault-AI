@@ -1,6 +1,6 @@
 import { OnboardingContext } from '@/context';
 import { AlarmContext } from '@/context/Alarm';
-import { UserNameContext } from '@/context/UserName';
+import { UserContext } from '@/context/User';
 import { GetRemindersCount } from '@/db/alerts';
 import { GetDocumentsCount } from '@/db/document';
 import { GetMedicinesCount } from '@/db/medicines';
@@ -29,10 +29,10 @@ import LogoutModal from './LogOutModel';
 
 export default function ProfileScreen() {
     const db = useSQLiteContext()
-    const { userName, Created } = useContext(UserNameContext)
+    const { userName, Created } = useContext(UserContext)
     const [visible, setVisible] = useState(false)
     const router = useRouter()
-    const { setUserName, setCreated, OnChangeProfilePic, profilePic } = useContext(UserNameContext)
+    const { setUserName, setCreated, OnChangeProfilePic, profilePic } = useContext(UserContext)
     const { OnChangeIsAlarmActive } = useContext(AlarmContext)
     const { setOnboardingCompleteAndCache } = useContext(OnboardingContext)
     const [counts, setCounts] = useState<CountTypes>({

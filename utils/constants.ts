@@ -116,3 +116,16 @@ export const Steps = [
         path: require("../assets/images/doctors-orders.png")
     },
 ];
+
+export const LanguageOptions = [
+    "हिन्दी",
+    "বাংলা",
+    "English",
+    "मराठी",
+    "తెలుగు",
+    "தமிழ்",
+    "ગુજરાતી",
+    "ಕನ್ನಡ",
+    "മലയാളം",
+    "ଓଡ଼ିଆ",
+];;

@@ -1,12 +1,12 @@
-import { UserNameContext } from '@/context/UserName'
-import { GetFirstName } from '@/utils/getfirstName'
+import { UserContext } from '@/context/User'
+import { getFirstName } from '@/utils/getFirstName'
 import { scale } from '@/utils/scale'
 import { vScale } from '@/utils/vScale'
 import React, { useContext } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 const Title: React.FC = () => {
-    const { userName } = useContext(UserNameContext)
+    const { userName } = useContext(UserContext)
 
     return (
         <View style={styles.container}>
@@ -16,7 +16,7 @@ const Title: React.FC = () => {
                 adjustsFontSizeToFit
                 minimumFontScale={0.75}
             >
-                {`Welcome, ${GetFirstName(userName)} 👋`}
+                {`Welcome, ${getFirstName(userName)} 👋`}
 
             </Text>
         </View>

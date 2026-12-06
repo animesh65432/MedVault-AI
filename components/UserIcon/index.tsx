@@ -1,4 +1,4 @@
-import { UserNameContext } from '@/context/UserName'
+import { UserContext } from '@/context/User'
 import { scale } from '@/utils/scale'
 import { vScale } from '@/utils/vScale'
 import { useRouter } from 'expo-router'
@@ -13,7 +13,7 @@ import {
 
 const UserIcon: React.FC = () => {
     const router = useRouter()
-    const { userName, profilePic } = useContext(UserNameContext)
+    const { userName, profilePic } = useContext(UserContext)
     return (
         <TouchableOpacity
             onPress={() => router.push("/Profile")}

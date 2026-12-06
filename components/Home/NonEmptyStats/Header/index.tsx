@@ -1,5 +1,5 @@
 import UserIcon from '@/components/UserIcon';
-import { UserNameContext } from '@/context/UserName';
+import { UserContext } from '@/context/User';
 import { fs } from '@/utils/fs';
 import { getFirstName } from '@/utils/getFirstName';
 import { scale } from '@/utils/scale';
@@ -14,7 +14,7 @@ type Props = {
 
 const Header: React.FC<Props> = ({ remindersCount }) => {
     const router = useRouter();
-    const { userName } = useContext(UserNameContext);
+    const { userName } = useContext(UserContext);
 
     return (
         <View style={styles.container}>
