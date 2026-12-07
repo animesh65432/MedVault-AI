@@ -1,4 +1,4 @@
-import { OnboardingContext } from '@/context';
+import { UserContext } from '@/context/User';
 import { fs } from '@/utils/fs';
 import { scale } from '@/utils/scale';
 import { vScale } from '@/utils/vScale';
@@ -9,7 +9,7 @@ import React, { useContext } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const GetStarted: React.FC = () => {
-    const { setOnboardingCompleteAndCache } = useContext(OnboardingContext);
+    const { OnChangeProfileOnboardingComplete } = useContext(UserContext)
 
     return (
         <View style={styles.container}>
@@ -41,7 +41,7 @@ const GetStarted: React.FC = () => {
 
                 <TouchableOpacity
                     activeOpacity={0.8}
-                    onPress={() => setOnboardingCompleteAndCache(true)}
+                    onPress={() => OnChangeProfileOnboardingComplete(true)}
                     style={styles.button}
                 >
                     <Text style={styles.buttonText}>Get Started</Text>

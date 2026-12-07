@@ -86,13 +86,16 @@ function RootLayoutContent() {
   }, [router]);
 
   useEffect(() => {
-    if (onboardingHydrated && !IsonboardingComplete) {
+    if (!onboardingHydrated) return;
+
+    if (!IsonboardingComplete) {
       router.replace("/Onboarding");
-    }
-    else if (onboardingHydrated && IsonboardingComplete && !ProfileOnboardingComplete) {
+    } else if (!ProfileOnboardingComplete) {
       router.replace("/Onboarding/profile");
+    } else {
+      router.replace("/");
     }
-  }, [onboardingHydrated, IsonboardingComplete]);
+  }, [onboardingHydrated, IsonboardingComplete, ProfileOnboardingComplete]);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

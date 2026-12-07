@@ -31,7 +31,14 @@ type UserNameContextType = {
     Notification: boolean;
 }
 
-const RECENT_SEARCHES_KEY = "UserName"
+const UserName_Key = "UserName"
+const User_Age_Key = "UserAge"
+const User_Sex_Key = "UserSex"
+const User_Language_Key = "UserLanguage"
+const User_City_Key = "UserCity"
+const User_ProfilePic_Key = "UserProfilePic"
+const User_ProfileOnboardingComplete_Key = "UserProfileOnboardingComplete"
+const User_NotificationPermission_Key = "User_NotificationPermission"
 
 export const UserContext = createContext<UserNameContextType>({
     userName: "",
@@ -69,24 +76,33 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const [City, setCity] = React.useState<string | null>(null)
     const [profilePic, setProfilePic] = React.useState<string | null>(null)
     const [Created, setCreated] = React.useState<Date | null>(null)
+    const [] = useState(false)
     const [isHydrated, setIsHydrated] = React.useState<boolean>(false)
 
-    const loadUserName = async () => {
+    const loadIntial = async () => {
         try {
-            const stored = await AsyncStorage.getItem(RECENT_SEARCHES_KEY)
-            const storeDate = await AsyncStorage.getItem(`${RECENT_SEARCHES_KEY}_created`)
-            const profilePicStored = await AsyncStorage.getItem(`${RECENT_SEARCHES_KEY}_profilePic`)
-            if (stored) {
-                setUserName(stored)
-            }
-            if (storeDate) {
-                setCreated(new Date(storeDate))
-            }
-            if (profilePicStored) {
-                setProfilePic(profilePicStored)
-            }
+            const storedUserName = await AsyncStorage.getItem(UserName_Key);
+            const storedAge = await AsyncStorage.getItem(User_Age_Key);
+            const storedSex = await AsyncStorage.getItem(User_Sex_Key);
+            const storedLanguage = await AsyncStorage.getItem(User_Language_Key);
+            const storedCity = await AsyncStorage.getItem(User_City_Key);
+            const storedProfilePic = await AsyncStorage.getItem(User_ProfilePic_Key);
+            const storedProfileOnboardingComplete = await AsyncStorage.getItem(User_ProfileOnboardingComplete_Key);
+            const storedNotificationPermission = await AsyncStorage.getItem(User_NotificationPermission_Key);
+            const reponse = await ImagePicker.requestCameraPermissionsAsync();
+
+            if (storedUserName) setUserName(storedUserName);
+            if (storedAge) setAge(Number(storedAge));
+            if (storedSex) setSex(storedSex as SexType);
+            if (storedLanguage) setLanguage(storedLanguage as LanguageType);
+            if (storedCity) setCity(storedCity);
+            if (storedProfilePic) setProfilePic(storedProfilePic);
+            if (storedProfileOnboardingComplete) setProfileOnboardingComplete(storedProfileOnboardingComplete === "true");
+            if (storedNotificationPermission) setNotification(storedNotificationPermission === "granted");
+            setCamera(reponse.status === "granted")
+
         } catch (e) {
-            console.error("Failed to load user name", e)
+            console.error("Failed to load user data", e)
         }
         finally {
             setIsHydrated(true)
@@ -95,10 +111,10 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const OnChangeUserName = async (name: string) => {
         setUserName(name)
-        setCreated(new Date())
         try {
-            await AsyncStorage.setItem(RECENT_SEARCHES_KEY, name)
-            await AsyncStorage.setItem(`${RECENT_SEARCHES_KEY}_created`, new Date().toISOString())
+            if (name) {
+                await AsyncStorage.setItem(UserName_Key, name)
+            }
         } catch (e) {
             console.error("Failed to save user name", e)
         }
@@ -107,10 +123,8 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const OnChangeAge = async (age: number | null) => {
         setAge(age)
         try {
-            if (age !== null) {
-                await AsyncStorage.setItem(`${RECENT_SEARCHES_KEY}_age`, age.toString())
-            } else {
-                await AsyncStorage.removeItem(`${RECENT_SEARCHES_KEY}_age`)
+            if (age) {
+                await AsyncStorage.setItem(User_Age_Key, age.toString())
             }
         } catch (e) {
             console.error("Failed to save age", e)
@@ -121,9 +135,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setProfilePic(pic)
         try {
             if (pic) {
-                await AsyncStorage.setItem(`${RECENT_SEARCHES_KEY}_profilePic`, pic)
-            } else {
-                await AsyncStorage.removeItem(`${RECENT_SEARCHES_KEY}_profilePic`)
+                await AsyncStorage.setItem(User_ProfilePic_Key, pic)
             }
         } catch (e) {
             console.error("Failed to save profile picture", e)
@@ -133,7 +145,9 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const OnChangeLanguage = async (lang: LanguageType) => {
         setLanguage(lang)
         try {
-            await AsyncStorage.setItem(`${RECENT_SEARCHES_KEY}_language`, lang)
+            if (lang) {
+                await AsyncStorage.setItem(User_Language_Key, lang)
+            }
         } catch (e) {
             console.error("Failed to save language", e)
         }
@@ -143,10 +157,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setCity(city)
         try {
             if (city) {
-                await AsyncStorage.setItem(`${RECENT_SEARCHES_KEY}_city`, city)
-            }
-            else {
-                await AsyncStorage.removeItem(`${RECENT_SEARCHES_KEY}_city`)
+                await AsyncStorage.setItem(User_City_Key, city)
             }
         } catch (e) {
             console.error("Failed to save city", e)
@@ -157,9 +168,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setSex(sex)
         try {
             if (sex) {
-                await AsyncStorage.setItem(`${RECENT_SEARCHES_KEY}_sex`, sex)
-            } else {
-                await AsyncStorage.removeItem(`${RECENT_SEARCHES_KEY}_sex`)
+                await AsyncStorage.setItem(User_Sex_Key, sex)
             }
         } catch (e) {
             console.error("Failed to save sex", e)
@@ -167,9 +176,12 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     const OnChangeProfileOnboardingComplete = async (complete: boolean) => {
+        console.log("OnChangeProfileOnboardingComplete", complete)
         setProfileOnboardingComplete(complete)
         try {
-            await AsyncStorage.setItem(`${RECENT_SEARCHES_KEY}_profileOnboardingComplete`, complete ? "true" : "false")
+            if (complete) {
+                await AsyncStorage.setItem(User_ProfileOnboardingComplete_Key, complete ? "true" : "false")
+            }
         } catch (e) {
             console.error("Failed to save profile onboarding complete status", e)
         }
@@ -177,13 +189,13 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const requestCameraPermission = async () => {
         const reponse = await ImagePicker.requestCameraPermissionsAsync();
-        console.log("Camera permission response:", reponse);
         setCamera(reponse.status === "granted")
     }
 
     const requestNotificationPermission = async () => {
         try {
             const response = await registerForNotifications();
+            await AsyncStorage.setItem(User_NotificationPermission_Key, response ? "granted" : "denied");
             setNotification(response);
         }
         catch (e) {
@@ -192,7 +204,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     useEffect(() => {
-        loadUserName()
+        loadIntial()
     }, []);
 
     return (
