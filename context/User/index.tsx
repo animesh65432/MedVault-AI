@@ -1,5 +1,7 @@
+import { registerForNotifications } from "@/utils/notifications";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import React, { createContext, useEffect } from "react";
+import * as ImagePicker from 'expo-image-picker';
+import React, { createContext, useEffect, useState } from "react";
 
 type SexType = "Male" | "Female" | "Other"
 type LanguageType = "हिन्दी" | "বাংলা" | "தமிழ்" | "తెలుగు" | "मराठी" | "ગુજરાતી" | "ಕನ್ನಡ" | "മലയാളം" | "ਪੰਜਾਬੀ" | "ଓଡ଼ିଆ" | "اردو" | "অসমীয়া" | "संस्कृतम्" | "मैथिली" | "संथाली" | "नेपाली" | "डोगरी" | "बोडो" | "मणिपुरी" | "English"
@@ -23,6 +25,10 @@ type UserNameContextType = {
     ProfileOnboardingComplete: boolean,
     OnChangeProfileOnboardingComplete: (complete: boolean) => Promise<void>;
     OnChangeSex: (sex: SexType) => Promise<void>;
+    requestCameraPermission: () => Promise<void>;
+    requestNotificationPermission: () => Promise<void>;
+    Cemera: boolean;
+    Notification: boolean;
 }
 
 const RECENT_SEARCHES_KEY = "UserName"
@@ -46,10 +52,15 @@ export const UserContext = createContext<UserNameContextType>({
     ProfileOnboardingComplete: false,
     OnChangeProfileOnboardingComplete: async (complete: boolean) => { },
     OnChangeSex: async (sex: SexType) => { },
-
+    requestCameraPermission: async () => { },
+    requestNotificationPermission: async () => { },
+    Cemera: false,
+    Notification: false
 })
 
 export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+    const [Cemera, setCamera] = useState(false);
+    const [Notification, setNotification] = useState(false);
     const [userName, setUserName] = React.useState<string>("")
     const [ProfileOnboardingComplete, setProfileOnboardingComplete] = React.useState<boolean>(false)
     const [Age, setAge] = React.useState<number | null>(null)
@@ -164,6 +175,22 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
     }
 
+    const requestCameraPermission = async () => {
+        const reponse = await ImagePicker.requestCameraPermissionsAsync();
+        console.log("Camera permission response:", reponse);
+        setCamera(reponse.status === "granted")
+    }
+
+    const requestNotificationPermission = async () => {
+        try {
+            const response = await registerForNotifications();
+            setNotification(response);
+        }
+        catch (e) {
+            console.log("Failed to request notification permission", e)
+        }
+    }
+
     useEffect(() => {
         loadUserName()
     }, []);
@@ -187,7 +214,11 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
             ProfileOnboardingComplete,
             OnChangeSex,
             City,
-            OnChangeCity
+            OnChangeCity,
+            requestCameraPermission,
+            requestNotificationPermission,
+            Cemera,
+            Notification
         }}>
             {children}
         </UserContext.Provider>

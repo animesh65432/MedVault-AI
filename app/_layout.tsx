@@ -1,7 +1,7 @@
 import AppSplash from "@/components/AppSplash";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { toastConfig } from "@/components/toastConfig";
-import { AlarmContext, AlarmProvider } from "@/context/Alarm";
+import { AlarmProvider } from "@/context/Alarm";
 import { AttachmentDocumentsIdsProvider } from "@/context/AttachmentDocumentsIds";
 import { ChatRoomProvider } from "@/context/ChatRoom";
 import { NetworkProvider } from "@/context/Netwrok";
@@ -10,7 +10,6 @@ import { RecentSearchProvider } from "@/context/RecentSearch";
 import SelectedDocumentsProvider from "@/context/SelectedDocuments";
 import { UserContext, UserProvider } from "@/context/User";
 import { migrateDbIfNeeded } from "@/db/database";
-import { registerForNotifications } from "@/utils/notifications";
 import { useFonts } from "expo-font";
 import * as Notifications from 'expo-notifications';
 import { Stack, useRouter } from "expo-router";
@@ -63,25 +62,8 @@ function SplashOverlay() {
 
 function RootLayoutContent() {
   const router = useRouter();
-  const { userName, isHydrated: userNameHydrated, ProfileOnboardingComplete } = useContext(UserContext);
-  const { OnChangeIsAlarmActive } = useContext(AlarmContext);
+  const { ProfileOnboardingComplete } = useContext(UserContext);
   const { IsonboardingComplete, isHydrated: onboardingHydrated } = useContext(OnboardingContext);
-
-  async function CheckNotifications() {
-    try {
-      const permissionGranted = await registerForNotifications();
-      OnChangeIsAlarmActive(permissionGranted)
-    } catch (error) {
-      console.error('Error registering for notifications:', error);
-    }
-  }
-
-  useEffect(() => {
-    if (IsonboardingComplete && userName.length > 0) {
-      CheckNotifications();
-    }
-  }, [IsonboardingComplete, userName]);
-
 
   useEffect(() => {
     Notifications.getLastNotificationResponseAsync().then((response) => {
