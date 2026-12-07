@@ -82,8 +82,9 @@ const styles = StyleSheet.create({
         flex: 1,
         width: '100%',
         justifyContent: 'space-between',
-        paddingVertical: vScale(16),
-        paddingHorizontal: scale(26),
+        paddingVertical: vScale(60),
+        paddingHorizontal: scale(40),
+        backgroundColor: "#F3F1E8"
     },
     topRow: {
         flexDirection: 'row',
@@ -105,14 +106,14 @@ const styles = StyleSheet.create({
     },
     title: {
         color: '#1B3B36',
-        fontSize: fs(39),
+        fontSize: fs(40),
         lineHeight: fs(46),
         fontFamily: 'Aeonik-Medium',
         textAlign: 'center',
     },
     subtitle: {
         color: '#84918B',
-        fontSize: fs(14),
+        fontSize: fs(18),
         lineHeight: fs(21),
         fontFamily: 'Aeonik-Regular',
         textAlign: 'center',
@@ -137,7 +138,7 @@ const styles = StyleSheet.create({
     buttonText: {
         color: '#FFFFFF',
         fontFamily: 'Aeonik-Medium',
-        fontSize: fs(15),
+        fontSize: fs(18),
     },
     bottomRow: {
         flexDirection: 'row',

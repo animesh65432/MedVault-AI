@@ -6,10 +6,12 @@ import { fs } from "@/utils/fs";
 import { scale } from "@/utils/scale";
 import { vScale } from "@/utils/vScale";
 import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import React, { useContext } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 const Permissions: React.FC = () => {
+    const router = useRouter();
     const { requestCameraPermission, requestNotificationPermission, Cemera, Notification } = useContext(UserContext);
     const rows: { icon: keyof typeof Ionicons.glyphMap; title: string; why: string; ok: boolean; ask: () => void }[] = [
         { icon: 'camera-outline', title: 'Camera', why: 'To photograph prescriptions, reports and bills.', ok: Cemera, ask: requestCameraPermission },
@@ -24,7 +26,7 @@ const Permissions: React.FC = () => {
                 <Btn
                     kind="pri"
                     label="Continue"
-                    onPress={() => { }}
+                    onPress={() => router.push("/Onboarding/GetStarted")}
                 />
             }
             canBack
