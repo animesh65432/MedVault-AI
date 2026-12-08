@@ -39,6 +39,7 @@ const User_City_Key = "UserCity"
 const User_ProfilePic_Key = "UserProfilePic"
 const User_ProfileOnboardingComplete_Key = "UserProfileOnboardingComplete"
 const User_NotificationPermission_Key = "User_NotificationPermission"
+const User_CameraPermission_Key = "User_CameraPermission"
 
 export const UserContext = createContext<UserNameContextType>({
     userName: "",
@@ -89,7 +90,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
             const storedProfilePic = await AsyncStorage.getItem(User_ProfilePic_Key);
             const storedProfileOnboardingComplete = await AsyncStorage.getItem(User_ProfileOnboardingComplete_Key);
             const storedNotificationPermission = await AsyncStorage.getItem(User_NotificationPermission_Key);
-            const reponse = await ImagePicker.requestCameraPermissionsAsync();
+            const reponse = await AsyncStorage.getItem(User_CameraPermission_Key);
 
             if (storedUserName) setUserName(storedUserName);
             if (storedAge) setAge(Number(storedAge));
@@ -99,8 +100,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
             if (storedProfilePic) setProfilePic(storedProfilePic);
             if (storedProfileOnboardingComplete) setProfileOnboardingComplete(storedProfileOnboardingComplete === "true");
             if (storedNotificationPermission) setNotification(storedNotificationPermission === "granted");
-            setCamera(reponse.status === "granted")
-
+            if (reponse) setCamera(reponse === "granted");
         } catch (e) {
             console.error("Failed to load user data", e)
         }
@@ -176,7 +176,6 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     const OnChangeProfileOnboardingComplete = async (complete: boolean) => {
-        console.log("OnChangeProfileOnboardingComplete", complete)
         setProfileOnboardingComplete(complete)
         try {
             if (complete) {
@@ -189,6 +188,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const requestCameraPermission = async () => {
         const reponse = await ImagePicker.requestCameraPermissionsAsync();
+        await AsyncStorage.setItem(User_CameraPermission_Key, reponse.status === "granted" ? "granted" : "denied");
         setCamera(reponse.status === "granted")
     }
 

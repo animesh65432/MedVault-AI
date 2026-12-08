@@ -4,6 +4,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
 import { StyleSheet, View } from "react-native";
 import EmptyStats from "./EmptyStats";
+import NonEmpty from "./NonEmpty";
 
 const HomeLayOut = () => {
     const db = useSQLiteContext();
@@ -30,7 +31,7 @@ const HomeLayOut = () => {
     return (
         <View style={styles.container}>
             {Count > 0 ?
-                <></>
+                <NonEmpty />
                 :
                 <EmptyStats />
             }

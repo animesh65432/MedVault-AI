@@ -1,4 +1,10 @@
-
+import UserIcon from '@/components/UserIcon';
+import { C } from '@/constants/theme';
+import { UserContext } from '@/context/User';
+import { getFirstName } from '@/utils/getFirstName';
+import { getGreeting } from '@/utils/getGreeting';
+import { getTodayDate } from '@/utils/getTodayDate';
+import { scale } from '@/utils/scale';
 import React, { useContext } from 'react';
 import {
     StyleSheet,
@@ -7,44 +13,13 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import UserIcon from '@/components/UserIcon';
-import { C } from '@/constants/theme';
-import { UserContext } from '@/context/User';
-import { getFirstName } from '@/utils/getFirstName';
-import { getGreeting } from '@/utils/getGreeting';
-import { scale } from '@/utils/scale';
 
-interface HeaderProps {
-    patientName?: string;
-    onPatientPress?: () => void;
-}
-
-export const getTodayDate = (): string => {
-    const today = new Date();
-
-    const date = today.toLocaleDateString('en-IN', {
-        day: 'numeric',
-        month: 'short',
-    });
-
-    const day = today.toLocaleDateString('en-IN', {
-        weekday: 'long',
-    });
-
-    return `${date}, ${day}`;
-};
-
-const Header: React.FC<HeaderProps> = ({
-    patientName = 'Ramesh Kulkarni (sample)',
-    onPatientPress,
-}) => {
+const Header: React.FC = () => {
     const { userName } = useContext(UserContext);
     const insets = useSafeAreaInsets();
 
     return (
         <View style={[styles.container, { paddingTop: insets.top + scale(20) }]}>
-
-            {/* Top section */}
             <View style={styles.topRow}>
                 <View style={styles.textContainer}>
                     <Text style={styles.dateText}>
@@ -55,7 +30,6 @@ const Header: React.FC<HeaderProps> = ({
                         {getGreeting()}, {getFirstName(userName)}
                     </Text>
                 </View>
-
                 <UserIcon />
             </View>
         </View>
@@ -65,31 +39,27 @@ const Header: React.FC<HeaderProps> = ({
 const styles = StyleSheet.create({
     container: {
         backgroundColor: C.brand,
-        paddingHorizontal: scale(22),
+        paddingHorizontal: scale(15),
         paddingBottom: scale(66),
     },
-
     topRow: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
     },
-
     textContainer: {
         flex: 1,
         gap: scale(8),
         marginRight: scale(12),
     },
-
     dateText: {
         fontFamily: 'Aeonik-Regular',
         fontSize: scale(15),
         color: C.soft,
     },
-
     greetingText: {
         fontFamily: 'Aeonik-Medium',
-        fontSize: scale(28),
+        fontSize: scale(30),
         color: C.onBrand,
     },
 

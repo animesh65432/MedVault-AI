@@ -66,6 +66,9 @@ function RootLayoutContent() {
   const { IsonboardingComplete, isHydrated: onboardingHydrated } = useContext(OnboardingContext);
 
   useEffect(() => {
+
+    if (!onboardingHydrated) return;
+
     Notifications.getLastNotificationResponseAsync().then((response) => {
       const data = response?.notification.request.content.data;
       if (data?.reminderId) {
@@ -87,7 +90,6 @@ function RootLayoutContent() {
 
   useEffect(() => {
     if (!onboardingHydrated) return;
-
     if (!IsonboardingComplete) {
       router.replace("/Onboarding");
     } else if (!ProfileOnboardingComplete) {

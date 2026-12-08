@@ -1,3 +1,4 @@
+import { C } from '@/constants/theme'
 import { UserContext } from '@/context/User'
 import { scale } from '@/utils/scale'
 import { vScale } from '@/utils/vScale'
@@ -42,17 +43,17 @@ const styles = StyleSheet.create({
         borderRadius: scale(20)
     },
     userIconPlaceholder: {
-        width: scale(40),
-        height: vScale(40),
+        width: scale(43),
+        height: vScale(43),
         borderRadius: scale(20),
-        backgroundColor: '#23423B',
+        backgroundColor: C.lime,
         justifyContent: 'center',
         alignItems: 'center'
     },
     text: {
-        color: 'white',
+        color: C.brand,
         fontSize: scale(18),
-        fontFamily: 'Aeonik-Medium'
+        fontFamily: 'Aeonik-Bold'
     }
 })
 
