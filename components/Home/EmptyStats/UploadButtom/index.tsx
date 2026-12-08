@@ -37,13 +37,6 @@ const UploadButtom: React.FC<UploadButtomProps> = ({
                 <Text style={styles.label} numberOfLines={1}>
                     {label}
                 </Text>
-
-                <Feather
-                    name="arrow-right"
-                    size={fs(16)}
-                    color="#D9F99D"
-                    style={styles.arrowIcon}
-                />
             </TouchableOpacity>
 
             {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}

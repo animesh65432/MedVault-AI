@@ -1,6 +1,7 @@
 import { UserContext } from '@/context/User'
 import { fs } from '@/utils/fs'
 import { getFirstName } from '@/utils/getFirstName'
+import { getGreeting } from '@/utils/getGreeting'
 import { scale } from '@/utils/scale'
 import { vScale } from '@/utils/vScale'
 import React, { useContext, useEffect, useState } from 'react'
@@ -36,7 +37,7 @@ const Header: React.FC = () => {
                         numberOfLines={1}
                         ellipsizeMode="tail"
                         style={styles.title}>
-                        Hi {getFirstName(userName)}
+                        {getGreeting()}, {getFirstName(userName)}
                     </Text>
                 </View>
                 <View style={styles.descriptionContainer}>

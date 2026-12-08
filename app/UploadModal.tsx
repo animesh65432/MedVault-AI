@@ -204,13 +204,13 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
     title: {
-        fontSize: scale(17),
+        fontSize: scale(20),
         fontFamily: 'Aeonik-Bold',
         color: '#0D483F',
     },
     descriptionText: {
         fontFamily: 'Aeonik-Regular',
-        fontSize: scale(12),
+        fontSize: scale(16),
         color: '#8A8A7C',
     },
     button: {
@@ -234,15 +234,18 @@ const styles = StyleSheet.create({
     labelContainer: {
         flex: 1,
         marginLeft: scale(14),
+        display: "flex",
+        flexDirection: "column",
+        gap: vScale(2),
     },
     buttonText: {
         fontFamily: 'Aeonik-Medium',
-        fontSize: scale(14),
+        fontSize: scale(16),
         color: '#2C2C2A',
     },
     description: {
         fontFamily: 'Aeonik-Regular',
-        fontSize: scale(11),
+        fontSize: scale(14),
         color: '#8A8A7C',
         marginTop: vScale(2),
     },
