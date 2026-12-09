@@ -60,8 +60,6 @@ const ShowDocument = () => {
             setIsProcessing(false);
             return;
         }
-
-
         try {
 
             extractedText = !isPdf
@@ -150,9 +148,9 @@ const ShowDocument = () => {
 
     if (IsProcessing) {
         return <DocumentScanning
+            isPdf={isPdf}
             fileUri={first(fileUri) as string}
             fileName={first(fileName) as string}
-            fileType={first(fileType) as string}
         />
     }
 

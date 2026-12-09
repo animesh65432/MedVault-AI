@@ -29,7 +29,7 @@ import LogoutModal from './LogOutModel';
 
 export default function ProfileScreen() {
     const db = useSQLiteContext()
-    const { userName, Created } = useContext(UserContext)
+    const { userName, Created, removeUserData } = useContext(UserContext)
     const [visible, setVisible] = useState(false)
     const router = useRouter()
     const { setUserName, setCreated, OnChangeProfilePic, profilePic } = useContext(UserContext)
@@ -81,8 +81,7 @@ export default function ProfileScreen() {
     const handleConfirm = async () => {
         setVisible(false)
         await resetAllData(db)
-        setUserName("")
-        setCreated(null)
+        await removeUserData()
         OnChangeIsAlarmActive(false)
         setOnboardingCompleteAndCache(false)
     }

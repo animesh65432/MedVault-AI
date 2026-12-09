@@ -29,6 +29,7 @@ type UserNameContextType = {
     requestNotificationPermission: () => Promise<void>;
     Cemera: boolean;
     Notification: boolean;
+    removeUserData: () => Promise<void>;
 }
 
 const UserName_Key = "UserName"
@@ -63,7 +64,8 @@ export const UserContext = createContext<UserNameContextType>({
     requestCameraPermission: async () => { },
     requestNotificationPermission: async () => { },
     Cemera: false,
-    Notification: false
+    Notification: false,
+    removeUserData: async () => { }
 })
 
 export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -77,7 +79,6 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const [City, setCity] = React.useState<string | null>(null)
     const [profilePic, setProfilePic] = React.useState<string | null>(null)
     const [Created, setCreated] = React.useState<Date | null>(null)
-    const [] = useState(false)
     const [isHydrated, setIsHydrated] = React.useState<boolean>(false)
 
     const loadIntial = async () => {
@@ -203,6 +204,33 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
     }
 
+    const removeUserData = async () => {
+        try {
+            await AsyncStorage.removeItem(UserName_Key);
+            await AsyncStorage.removeItem(User_Age_Key);
+            await AsyncStorage.removeItem(User_Sex_Key);
+            await AsyncStorage.removeItem(User_Language_Key);
+            await AsyncStorage.removeItem(User_City_Key);
+            await AsyncStorage.removeItem(User_ProfilePic_Key);
+            await AsyncStorage.removeItem(User_ProfileOnboardingComplete_Key);
+            await AsyncStorage.removeItem(User_NotificationPermission_Key);
+            await AsyncStorage.removeItem(User_CameraPermission_Key);
+
+            setUserName("");
+            setAge(null);
+            setSex(null);
+            setLanguage("English");
+            setCity(null);
+            setProfilePic(null);
+            setProfileOnboardingComplete(false);
+            setNotification(false);
+            setCamera(false);
+
+        } catch (e) {
+            console.error("Failed to remove user data", e)
+        }
+    }
+
     useEffect(() => {
         loadIntial()
     }, []);
@@ -230,7 +258,8 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
             requestCameraPermission,
             requestNotificationPermission,
             Cemera,
-            Notification
+            Notification,
+            removeUserData
         }}>
             {children}
         </UserContext.Provider>
