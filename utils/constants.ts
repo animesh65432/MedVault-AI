@@ -1,5 +1,6 @@
 import { selectedType } from "@/components/AddDocumentsPage";
 import { SourceConfig } from "@/types";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 export const WITHOUT_RECORDS_SOURCES: SourceConfig[] = [
     { ftsTable: "DocumentsSearch", baseTable: "Documents", label: "in Document", snippetCol: -1, directDocId: true },
@@ -128,4 +129,11 @@ export const LanguageOptions = [
     "ಕನ್ನಡ",
     "മലയാളം",
     "ଓଡ଼ିଆ",
-];;
+];
+
+export const actions: { icon: keyof typeof MaterialCommunityIcons.glyphMap; label: string; backgroundColor: string; Color: string; sub: string; onPress: () => void }[] = [
+    { icon: 'heart-pulse', label: 'Doctor brief', sub: 'The whole file on one screen', backgroundColor: "#FAECE7", Color: "#993C1D", onPress: () => { } },
+    { icon: 'chat-processing', label: 'Ask the records', sub: 'In any language', backgroundColor: "#EEEDFE", Color: "#534AB7", onPress: () => { } },
+    { icon: 'shield-check', label: 'Insurance', sub: 'Bills and claim packets', backgroundColor: "#E1F5EE", Color: "#0F6E56", onPress: () => { } },
+    { icon: 'share-variant', label: 'Share with doctor', sub: 'A summary as PDF', backgroundColor: "#E6F1FB", Color: "#185FA5", onPress: () => { } },
+]

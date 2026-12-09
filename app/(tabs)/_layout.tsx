@@ -2,7 +2,7 @@ import { scale } from '@/utils/scale';
 import { vScale } from '@/utils/vScale';
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs, useRouter } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { JellyTabBar } from 'react-native-jelly-tabs';
 
 export const COLORS = {
@@ -14,28 +14,36 @@ export const COLORS = {
   uploadIcon: '#23423B',
 };
 
-const BUTTON_SIZE = vScale(60);
+const UPLOAD_BUTTON_SIZE = vScale(60);
 
+type IconName = keyof typeof Ionicons.glyphMap;
 
-function TabIcon({
-  focused,
-  iconName,
-}: {
+type TabItemProps = {
   focused: boolean;
-  iconName: keyof typeof Ionicons.glyphMap;
-}) {
+  label: string;
+  icon: IconName;
+  iconFocused: IconName;
+};
+
+// Icon only when idle, icon + label side by side when focused.
+function TabItem({ focused, label, icon, iconFocused }: TabItemProps) {
   return (
-    <View style={[styles.tabIconWrap, focused && styles.focusedTabIconWrap]}>
+    <View style={styles.tabItem}>
       <Ionicons
-        name={iconName}
-        size={scale(28)}
+        name={focused ? iconFocused : icon}
+        size={scale(26)}
         color={focused ? COLORS.active : COLORS.inactive}
       />
+      {focused && (
+        <Text style={styles.tabLabel} numberOfLines={1}>
+          {label}
+        </Text>
+      )}
     </View>
   );
 }
 
-function UploadIcon() {
+function UploadButton() {
   return (
     <View style={styles.uploadButton}>
       <Ionicons name="add" size={scale(30)} color={COLORS.uploadIcon} />
@@ -49,26 +57,30 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{ headerShown: false }}
-      tabBar={(props) => <JellyTabBar
-        {...props}
-        floating
-        colors={{
-          surface: COLORS.background,
-          selectedSurface: COLORS.border,
-          activeContent: COLORS.active,
-          inactiveContent: COLORS.inactive,
-        }}
-        maxWidth={scale(300)}
-      />}
+      tabBar={(props) => (
+        <JellyTabBar
+          {...props}
+          floating
+          colors={{
+            surface: COLORS.background,
+            selectedSurface: COLORS.border,
+            activeContent: COLORS.active,
+            inactiveContent: COLORS.inactive,
+          }}
+          maxWidth={scale(330)}
+        />
+      )}
     >
       <Tabs.Screen
         name="index"
         options={{
           title: '',
           tabBarIcon: ({ focused }) => (
-            <TabIcon
+            <TabItem
               focused={focused}
-              iconName={focused ? 'home' : 'home-outline'}
+              label="Home"
+              icon="home-outline"
+              iconFocused="home"
             />
           ),
         }}
@@ -78,7 +90,7 @@ export default function TabLayout() {
         name="Upload"
         options={{
           title: '',
-          tabBarIcon: () => <UploadIcon />,
+          tabBarIcon: () => <UploadButton />,
         }}
         listeners={{
           tabPress: (e) => {
@@ -93,9 +105,11 @@ export default function TabLayout() {
         options={{
           title: '',
           tabBarIcon: ({ focused }) => (
-            <TabIcon
+            <TabItem
               focused={focused}
-              iconName={focused ? 'folder' : 'folder-outline'}
+              label="Documents"
+              icon="folder-outline"
+              iconFocused="folder"
             />
           ),
         }}
@@ -109,35 +123,28 @@ export default function TabLayout() {
 }
 
 const styles = StyleSheet.create({
-  uploadButton: {
-    width: BUTTON_SIZE,
-    height: BUTTON_SIZE,
-    borderRadius: BUTTON_SIZE / 2,
-    backgroundColor: COLORS.uploadBg,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#EEF6A2',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.35,
-    shadowRadius: 10,
-    elevation: 8,
-  },
-  tabIconWrap: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '100%',
-  },
-  focusedTabIconWrap: {
+  tabItem: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: scale(6),
-    width: '100%',
   },
-  tabBarContainer: {
-    backgroundColor: COLORS.background,
-    borderTopColor: COLORS.border,
-    borderTopWidth: 1,
+  tabLabel: {
+    color: COLORS.active,
+    fontSize: scale(13),
+    fontWeight: '600',
+  },
+  uploadButton: {
+    width: UPLOAD_BUTTON_SIZE,
+    height: UPLOAD_BUTTON_SIZE,
+    borderRadius: UPLOAD_BUTTON_SIZE / 2,
+    backgroundColor: COLORS.uploadBg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: COLORS.uploadBg,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.35,
+    shadowRadius: 10,
+    elevation: 8,
   },
 });

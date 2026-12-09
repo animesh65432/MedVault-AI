@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
     text: {
         color: C.brand,
         fontSize: scale(18),
-        fontFamily: 'Aeonik-Bold'
+        fontFamily: 'Aeonik-Medium'
     }
 })
 

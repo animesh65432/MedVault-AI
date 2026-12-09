@@ -25,10 +25,12 @@ const Header: React.FC = () => {
                     <Text style={styles.dateText}>
                         {getTodayDate()}
                     </Text>
-
-                    <Text style={styles.greetingText} numberOfLines={1}>
-                        {getGreeting()}, {getFirstName(userName)}
-                    </Text>
+                    <View>
+                        <Text style={styles.greetingText} numberOfLines={1}>
+                            {getGreeting()},
+                        </Text>
+                        <Text style={styles.greetingText}> {getFirstName(userName)}</Text>
+                    </View>
                 </View>
                 <UserIcon />
             </View>
@@ -59,7 +61,7 @@ const styles = StyleSheet.create({
     },
     greetingText: {
         fontFamily: 'Aeonik-Medium',
-        fontSize: scale(30),
+        fontSize: scale(35),
         color: C.onBrand,
     },
 
