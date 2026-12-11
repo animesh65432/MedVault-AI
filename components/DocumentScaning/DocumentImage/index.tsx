@@ -2,8 +2,7 @@ import { usePdfThumbnail } from '@/hooks/usePdfThumbnail';
 import { vScale } from '@/utils/vScale';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Image, StyleSheet, TouchableOpacity, View } from 'react-native';
-import AntDesign from 'react-native-vector-icons/AntDesign';
+import { Animated, Image, StyleSheet, View } from 'react-native';
 
 type ScanFrameImageProps = {
     fileUri: string;
@@ -91,34 +90,6 @@ const ScanFrameImage: React.FC<ScanFrameImageProps> = ({
                     onError={() => setRenderFailed(true)}
                 />
             )}
-
-            <View style={styles.dimOverlay} pointerEvents="none" />
-
-            <TouchableOpacity
-                style={styles.ArrowBackContainer}
-                onPress={() => router.back()}
-                hitSlop={{ top: 12, bottom: 8, left: 8, right: 8 }}
-            >
-                <AntDesign name="arrow-left" size={vScale(24)} color="#8A8A7C" />
-            </TouchableOpacity>
-
-            <View
-                style={[
-                    styles.frame,
-                    { width: `${frameWidthRatio * 100}%`, height: frameHeight },
-                ]}
-                pointerEvents="none"
-            >
-                <View style={[styles.corner, styles.cornerTL]} />
-                <View style={[styles.corner, styles.cornerTR]} />
-                <View style={[styles.corner, styles.cornerBL]} />
-                <View style={[styles.corner, styles.cornerBR]} />
-
-                <Animated.View
-                    style={[styles.scanLine, { transform: [{ translateY: scanAnim }] }]}
-                />
-                <View style={styles.WhiteOverlay} pointerEvents="none" />
-            </View>
         </View>
     );
 };
@@ -131,13 +102,6 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         overflow: 'hidden',
-        backgroundColor: '#000',
-        paddingHorizontal: vScale(20),
-        paddingVertical: vScale(40),
-    },
-    dimOverlay: {
-        ...StyleSheet.absoluteFillObject,
-        backgroundColor: 'rgba(0, 0, 0, 0.35)',
     },
     frame: {
         position: 'relative',

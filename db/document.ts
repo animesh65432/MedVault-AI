@@ -78,9 +78,9 @@ export const create_document = async (
         switch (doc.type) {
             case "Prescription": {
                 const r = await db.runAsync(
-                    `INSERT INTO Documents (title, type, patient_name, doctor_name, clinic_name, date, SourceFilePath, Hash, IsPdf)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-                    [doc.title, doc.type, meta.patient_name, meta.doctor_name, meta.clinic_name, meta.date, SourceFilePath, Hash, IsPdf]
+                    `INSERT INTO Documents (title, type, patient_name, doctor_name, clinic_name, date, SourceFilePath, Hash, IsPdf, Allergies, Category)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                    [doc.title, doc.type, meta.patient_name, meta.doctor_name, meta.clinic_name, meta.date, SourceFilePath, Hash, IsPdf, doc.Allergies, doc.Category]
                 );
                 documentId = r.lastInsertRowId;
                 for (const med of meta.medicines ?? []) await insertMedicine(db, documentId, med);

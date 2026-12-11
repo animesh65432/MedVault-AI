@@ -89,7 +89,7 @@ type Props = {
     fileName: string,
 };
 
-const ScanFrame: React.FC<Props> = ({ isPdf, fileName, fileUri }) => {
+const ScanFrame: React.FC<Props> = ({ isPdf, fileUri }) => {
     const [height, setHeight] = useState(0);
     const translateY = useScanLineOffset(height);
 

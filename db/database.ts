@@ -32,10 +32,22 @@ export async function migrateDbIfNeeded(db: SQLiteDatabase) {
                 type TEXT NOT NULL,
                 IsPdf BOOLEAN NOT NULL DEFAULT 0,
                 risk_level TEXT CHECK(risk_level IN ("Normal","High")) DEFAULT "Normal",
+                Category TEXT NOT NULL CHECK (
+                    Category IN (
+                      'Visits',
+                      'Tests',
+                      'Bills',
+                      'Hospital',
+                      'Others'
+                    )
+                ),
+                Allergies TEXT,                
 
                 -- common
                 patient_name TEXT,
                 date DATETIME NOT NULL,
+                description TEXT,
+
 
                 -- Prescription / Referral Letter
                 doctor_name TEXT,
@@ -71,6 +83,7 @@ export async function migrateDbIfNeeded(db: SQLiteDatabase) {
                 referred_to TEXT,
                 reason_for_referral TEXT,
 
+
                 -- Generic (Insurance Document / Consent Form / Medical History Record / Other)
                 summary TEXT,
 
@@ -78,6 +91,7 @@ export async function migrateDbIfNeeded(db: SQLiteDatabase) {
                 UpdatedAt DATETIME DEFAULT CURRENT_TIMESTAMP,
                 SourceFilePath TEXT NOT NULL,
                 Hash TEXT NOT NULL UNIQUE
+
             );
 
             CREATE INDEX IF NOT EXISTS idx_documents_type ON Documents(type);

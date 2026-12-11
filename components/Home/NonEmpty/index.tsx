@@ -1,16 +1,28 @@
 import { Small } from '@/components/ui';
 import { C } from '@/constants/theme';
-import { actions } from "@/utils/constants";
 import { fs } from '@/utils/fs';
 import { scale } from '@/utils/scale';
 import { vScale } from '@/utils/vScale';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Header from './Header';
 import UploadCard from './UploadCard';
 
 const NonEmpty: React.FC = () => {
+    const router = useRouter();
+
+    const handle_to_redirect = (path: "/Chat") => {
+        router.push("/Chat");
+    };
+
+    const actions: { icon: keyof typeof MaterialCommunityIcons.glyphMap; label: string; backgroundColor: string; Color: string; sub: string; onPress: () => void }[] = [
+        { icon: 'heart-pulse', label: 'Doctor brief', sub: 'The whole file on one screen', backgroundColor: "#FAECE7", Color: "#993C1D", onPress: () => { } },
+        { icon: 'chat-processing', label: 'Ask the records', sub: 'In any language', backgroundColor: "#EEEDFE", Color: "#534AB7", onPress: () => handle_to_redirect("/Chat") },
+        { icon: 'shield-check', label: 'Insurance', sub: 'Bills and claim packets', backgroundColor: "#E1F5EE", Color: "#0F6E56", onPress: () => { } },
+        { icon: 'share-variant', label: 'Share with doctor', sub: 'A summary as PDF', backgroundColor: "#E6F1FB", Color: "#185FA5", onPress: () => { } },
+    ]
     return (
         <View style={styles.Container}>
             <View style={styles.TopNavbar}>

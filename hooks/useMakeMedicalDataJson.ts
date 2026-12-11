@@ -29,6 +29,8 @@ export const useMakeMedicalDataJson = () => {
                 setError(message);
             }
 
+            console.log("Medical Data JSON:", data);
+
             return data.data as DocumentType
         }
         catch (err: any) {

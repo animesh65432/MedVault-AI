@@ -10,6 +10,11 @@ export type TypeOfDocumenet =
     | "Consent Form"
     | "Medical History Record"
     | "Other";
+export type CateGoryType = 'Visits'
+    | 'Tests'
+    | 'Bills'
+    | 'Hospital'
+    | 'Others'
 
 export type ActionType = "NONE" | "ADD_DOCUMENT" | "CREATE_RECORD" | "CREATE_REMINDER" | "CREATE_MEDICINE"
 
@@ -55,6 +60,8 @@ export interface BaseDocument {
     title: string;
     type: TypeOfDocumenet;
     risk_level: "Normal" | "High";
+    Allergies: string | null;
+    Category: CateGoryType;
 }
 
 
