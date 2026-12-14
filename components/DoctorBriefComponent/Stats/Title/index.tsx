@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
     },
     description: {
         fontFamily: 'Aeonik-Regular',
-        fontSize: fs(14),
+        fontSize: fs(16),
         color: C.scrim
     }
 })

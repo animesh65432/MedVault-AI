@@ -16,6 +16,9 @@ const Stats: React.FC = () => {
 const styles = StyleSheet.create({
     Container: {
         paddingHorizontal: scale(16),
+        display: "flex",
+        flexDirection: "column",
+        gap: scale(8)
     }
 })
 
