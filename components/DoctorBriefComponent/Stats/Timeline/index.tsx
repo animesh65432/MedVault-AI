@@ -1,5 +1,5 @@
 import { C } from '@/constants/theme'
-import { GetAllTimeLines } from '@/db/document'
+import { GetAllTimeLines, GetDocumentMonthRange } from '@/db/document'
 import { CateGories, ShowAllTypesCateGories } from '@/utils/constants'
 import { fs } from '@/utils/fs'
 import { scale } from '@/utils/scale'
@@ -22,16 +22,32 @@ const colorOf = (type: string) => ShowAllTypesCateGories.find(t => t.title === t
 const TimeLine: React.FC = () => {
     const db = useSQLiteContext()
     const ref = useRef<React.ComponentRef<typeof ScrollView>>(null)
+    const [year, setYear] = useState<number | null>(null)
+    const [range, setRange] = useState({ first: 0, last: 0 })
+    const [shown, setShown] = useState(0)
     const [months, setMonths] = useState<Months>([])
     const [docs, setDocs] = useState<Doc[]>([])
     const [width, setWidth] = useState(0)
 
     useEffect(() => {
-        const now = new Date()
-        const start = new Date(now.getFullYear() - 1, now.getMonth() - 11, 1)
-        const end = new Date(now.getFullYear(), now.getMonth() + 1, 0)
-        GetAllTimeLines(db, start, end).then(setMonths).catch(e => console.log('Timeline error', e))
-    }, [db])
+        let active = true
+        const load = async () => {
+            const { oldest, newest } = await GetDocumentMonthRange(db)
+            const thisYear = new Date().getFullYear()
+            const first = oldest ? Number(oldest.slice(0, 4)) : thisYear
+            const last = newest ? Number(newest.slice(0, 4)) : thisYear
+            const selected = year ?? last
+
+            const data = await GetAllTimeLines(db, new Date(selected, 0, 1), new Date(selected, 11, 31))
+            if (!active) return
+            setRange({ first, last })
+            setShown(selected)
+            setMonths(data)
+        }
+
+        load().catch(e => console.log('Timeline error', e))
+        return () => { active = false }
+    }, [db, year])
 
     const monthW = Math.max(1, (width - LABEL_W) / 3)
     const W = monthW * months.length
@@ -51,6 +67,21 @@ const TimeLine: React.FC = () => {
 
     return (
         <View onLayout={e => setWidth(e.nativeEvent.layout.width)} style={styles.Container}>
+            <View style={styles.NumberTextContainer}>
+                <Text
+                    disabled={shown <= range.first}
+                    onPress={() => setYear(shown - 1)}
+                    style={[styles.TypesLabel, shown <= range.first && { opacity: 0.3 }]}>
+                    ‹ {shown - 1}
+                </Text>
+                <Text style={styles.TypesLabel}>{shown}</Text>
+                <Text
+                    disabled={shown >= range.last}
+                    onPress={() => setYear(shown + 1)}
+                    style={[styles.TypesLabel, shown >= range.last && { opacity: 0.3 }]}>
+                    {shown + 1} ›
+                </Text>
+            </View>
             <View style={styles.TopContainer}>
                 <View style={{ width: LABEL_W, paddingTop: T, paddingLeft: scale(8), }}>
                     {CateGories.map(c => (
@@ -151,6 +182,11 @@ const styles = StyleSheet.create({
         fontSize: fs(15),
         color: C.muted,
         fontFamily: 'Aeonik-Regular'
+    },
+    NumberTextContainer: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        padding: scale(10)
     }
 })
 

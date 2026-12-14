@@ -802,3 +802,15 @@ export const GetAllTimeLines = async (db: SQLiteDatabase, startDate: Date, endDa
 
     return months;
 };
+
+export const GetDocumentMonthRange = async (db: SQLiteDatabase) => {
+    const row = await db.getFirstAsync<{ oldest: string | null; newest: string | null }>(
+        `SELECT MIN(date) AS oldest, MAX(date) AS newest
+         FROM Documents
+         WHERE date < date('now', 'localtime', '+1 day')`
+    );
+    return {
+        oldest: row?.oldest?.slice(0, 7) ?? null,
+        newest: row?.newest?.slice(0, 7) ?? null,
+    };
+};
