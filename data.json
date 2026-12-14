@@ -5,6 +5,8 @@
     "IsPdf": true,
     "risk_level": "Normal",
     "patient_name": "Aarav Mehta",
+    "Category": "Visits",
+    "Allergies": "",
     "date": "2026-09-25",
     "SourceFilePath": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNEVv-exMriTDeJFIyZLGoqq1RiOU2IZS39qN4aQIr7_81I94Xbzu1qsY&s=10",
     "Hash": "hash_e9a1b2c3d4e5f601",
@@ -45,11 +47,22 @@
     "pharmacy_name": "MedPlus Pharmacy - Indiranagar",
     "total_amount": 1240.5,
     "billing_items": [
-      { "name": "Telmikind 40 (Strip of 15)", "price": 320.0 },
-      { "name": "Metformin ER 500mg (Strip of 15)", "price": 180.5 },
-      { "name": "Accu-Chek Test Strips 25s", "price": 740.0 }
+      {
+        "name": "Telmikind 40 (Strip of 15)",
+        "price": 320
+      },
+      {
+        "name": "Metformin ER 500mg (Strip of 15)",
+        "price": 180.5
+      },
+      {
+        "name": "Accu-Chek Test Strips 25s",
+        "price": 740
+      }
     ],
-    "tags": ["Pharmacy Bill"]
+    "tags": ["Pharmacy Bill"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Dr Lal PathLabs Blood Test Report",
@@ -88,7 +101,9 @@
       }
     ],
     "tags": ["Lab Test", "Diabetes"],
-    "notes": ["Follow-up required with endocrinologist ASAP."]
+    "notes": ["Follow-up required with endocrinologist ASAP."],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Apollo Hospitals OPD Bill",
@@ -102,14 +117,22 @@
     "CreatedAt": "2026-09-12T14:20:00Z",
     "UpdatedAt": "2026-09-12T14:20:00Z",
     "hospital_name": "Apollo Hospitals - Bannerghatta",
-    "subtotal": 2500.0,
-    "discount": 250.0,
-    "total_amount": 2250.0,
+    "subtotal": 2500,
+    "discount": 250,
+    "total_amount": 2250,
     "billing_items": [
-      { "name": "Specialist Consultation Fee", "price": 1500.0 },
-      { "name": "ECG Procedure Fee", "price": 1000.0 }
+      {
+        "name": "Specialist Consultation Fee",
+        "price": 1500
+      },
+      {
+        "name": "ECG Procedure Fee",
+        "price": 1000
+      }
     ],
-    "tags": ["Apollo", "OPD Bill"]
+    "tags": ["Apollo", "OPD Bill"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "General Consultation Note",
@@ -140,7 +163,9 @@
         "timing": ["Morning", "Before food"]
       }
     ],
-    "tags": ["Infection"]
+    "tags": ["Infection"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Metropolis Chest X-Ray",
@@ -159,7 +184,9 @@
     "findings": "Lungs are clear bilaterally. Bronchovascular markings are normal. Cardiac silhouette is normal.",
     "impression": "Normal chest radiograph.",
     "procedures": ["Chest Radiography (PA View)"],
-    "tags": ["X-Ray"]
+    "tags": ["X-Ray"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Apollo Pharmacy Cash Memo",
@@ -173,12 +200,20 @@
     "CreatedAt": "2026-08-29T12:00:00Z",
     "UpdatedAt": "2026-08-29T12:00:00Z",
     "pharmacy_name": "Apollo Pharmacy - Koramangala",
-    "total_amount": 680.0,
+    "total_amount": 680,
     "billing_items": [
-      { "name": "Augmentin 625mg Strip of 10", "price": 450.0 },
-      { "name": "Pan 40 Strip of 15", "price": 230.0 }
+      {
+        "name": "Augmentin 625mg Strip of 10",
+        "price": 450
+      },
+      {
+        "name": "Pan 40 Strip of 15",
+        "price": 230
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "SRL Lipid Profile Diagnostic",
@@ -223,7 +258,9 @@
         "status": "High"
       }
     ],
-    "tags": ["Lipid Profile", "Cholesterol"]
+    "tags": ["Lipid Profile", "Cholesterol"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Referral to Cardiologist",
@@ -239,7 +276,9 @@
     "doctor_name": "Dr. Ramesh Gupta",
     "referred_to": "Dr. Devi Shetty (Narayana Health)",
     "reason_for_referral": "Evaluation for exertional dyspnea and lipid management.",
-    "tags": ["Referral", "Cardiology"]
+    "tags": ["Referral", "Cardiology"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Max Healthcare Discharge Summary",
@@ -268,7 +307,9 @@
       }
     ],
     "tags": ["Surgery", "Inpatient"],
-    "notes": ["Sutures removed on July 16, wound healing well."]
+    "notes": ["Sutures removed on July 16, wound healing well."],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Skin Allergy Consultation",
@@ -299,7 +340,9 @@
         "timing": ["Morning", "Night"]
       }
     ],
-    "tags": ["Dermatology"]
+    "tags": ["Dermatology"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Thyroid Profile - Dr Lal",
@@ -337,7 +380,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["Thyroid"]
+    "tags": ["Thyroid"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Wellness Forever Medicine Receipt",
@@ -351,12 +396,20 @@
     "CreatedAt": "2026-05-30T18:40:00Z",
     "UpdatedAt": "2026-05-30T18:40:00Z",
     "pharmacy_name": "Wellness Forever - Powai",
-    "total_amount": 450.0,
+    "total_amount": 450,
     "billing_items": [
-      { "name": "Pan D Capsules (Strip of 10)", "price": 190.0 },
-      { "name": "Cremaffin Syrup 200ml", "price": 260.0 }
+      {
+        "name": "Pan D Capsules (Strip of 10)",
+        "price": 190
+      },
+      {
+        "name": "Cremaffin Syrup 200ml",
+        "price": 260
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "USG Whole Abdomen",
@@ -375,7 +428,9 @@
     "findings": "Liver is normal in size and echotexture. Gallbladder distended with multiple small calculi, largest measuring 6mm.",
     "impression": "Cholelithiasis with no acute cholecystitis signs.",
     "procedures": ["Ultrasound Abdomen & Pelvis"],
-    "tags": ["Ultrasound", "Gallstones"]
+    "tags": ["Ultrasound", "Gallstones"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Star Health Policy Renewal Schedule",
@@ -389,7 +444,9 @@
     "CreatedAt": "2026-05-01T09:00:00Z",
     "UpdatedAt": "2026-05-01T09:00:00Z",
     "summary": "Comprehensive Health Insurance Policy renewal Schedule. Sum Insured: INR 1,000,000. Coverage includes cashless hospitalization across network hospitals.",
-    "tags": ["Insurance", "Policy"]
+    "tags": ["Insurance", "Policy"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Orthopedic Consultation - Knee Pain",
@@ -420,7 +477,9 @@
         "timing": ["Afternoon", "After food"]
       }
     ],
-    "tags": ["Orthopedics"]
+    "tags": ["Orthopedics"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Complete Blood Count (CBC)",
@@ -458,7 +517,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["CBC"]
+    "tags": ["CBC"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Local Chemist Purchase",
@@ -472,12 +533,20 @@
     "CreatedAt": "2026-03-10T19:15:00Z",
     "UpdatedAt": "2026-03-10T19:15:00Z",
     "pharmacy_name": "Sanjeevani Medical Store",
-    "total_amount": 320.0,
+    "total_amount": 320,
     "billing_items": [
-      { "name": "Zero-Dol SP Strip", "price": 120.0 },
-      { "name": "Shelcal 500 Strip", "price": 200.0 }
+      {
+        "name": "Zero-Dol SP Strip",
+        "price": 120
+      },
+      {
+        "name": "Shelcal 500 Strip",
+        "price": 200
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Ophthalmology Routine Checkup",
@@ -501,7 +570,9 @@
         "timing": ["Morning", "Afternoon", "Night"]
       }
     ],
-    "tags": ["Eye Care"]
+    "tags": ["Eye Care"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "MRI Lumbar Spine",
@@ -521,7 +592,9 @@
     "impression": "L4-L5 Disc Prolapse with radiculopathy.",
     "procedures": ["MRI Lumbar Spine Plain"],
     "tags": ["MRI", "Spine"],
-    "notes": ["Referred to neurosurgery OPD for opinion."]
+    "notes": ["Referred to neurosurgery OPD for opinion."],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Apollo Pharmacy E-Bill",
@@ -535,11 +608,16 @@
     "CreatedAt": "2026-01-05T13:00:00Z",
     "UpdatedAt": "2026-01-05T13:00:00Z",
     "pharmacy_name": "Apollo Pharmacy - Express Delivery",
-    "total_amount": 195.0,
+    "total_amount": 195,
     "billing_items": [
-      { "name": "Refresh Tears Lubricant Eye Drops 10ml", "price": 195.0 }
+      {
+        "name": "Refresh Tears Lubricant Eye Drops 10ml",
+        "price": 195
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "ENT Consultation - Sinusitis",
@@ -570,7 +648,9 @@
         "timing": ["Night", "After food"]
       }
     ],
-    "tags": ["ENT", "Sinus"]
+    "tags": ["ENT", "Sinus"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Thyroid Profile Checkup",
@@ -594,7 +674,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["Thyroid"]
+    "tags": ["Thyroid"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "MedPlus Chemist Bill",
@@ -608,12 +690,20 @@
     "CreatedAt": "2025-11-02T16:45:00Z",
     "UpdatedAt": "2025-11-02T16:45:00Z",
     "pharmacy_name": "MedPlus Pharmacy",
-    "total_amount": 280.0,
+    "total_amount": 280,
     "billing_items": [
-      { "name": "Montek LC Strip of 10", "price": 210.0 },
-      { "name": "Otrivin Adult Spray", "price": 70.0 }
+      {
+        "name": "Montek LC Strip of 10",
+        "price": 210
+      },
+      {
+        "name": "Otrivin Adult Spray",
+        "price": 70
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Dengue NS1 Antigen Test",
@@ -645,7 +735,9 @@
       }
     ],
     "tags": ["Dengue", "Fever"],
-    "notes": ["Monitor platelet count daily until recovery."]
+    "notes": ["Monitor platelet count daily until recovery."],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Fortis Hospital Emergency Admission Bill",
@@ -659,15 +751,26 @@
     "CreatedAt": "2025-10-15T11:00:00Z",
     "UpdatedAt": "2025-10-15T11:00:00Z",
     "hospital_name": "Fortis Hospital - Shalimar Bagh",
-    "subtotal": 38500.0,
-    "discount": 3500.0,
-    "total_amount": 35000.0,
+    "subtotal": 38500,
+    "discount": 3500,
+    "total_amount": 35000,
     "billing_items": [
-      { "name": "Emergency Ward Charges (2 Days)", "price": 12000.0 },
-      { "name": "IV Fluids & Injectable Meds", "price": 14500.0 },
-      { "name": "Diagnostic Investigation Package", "price": 12000.0 }
+      {
+        "name": "Emergency Ward Charges (2 Days)",
+        "price": 12000
+      },
+      {
+        "name": "IV Fluids & Injectable Meds",
+        "price": 14500
+      },
+      {
+        "name": "Diagnostic Investigation Package",
+        "price": 12000
+      }
     ],
-    "tags": ["Emergency", "Inpatient Bill"]
+    "tags": ["Emergency", "Inpatient Bill"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Pediatric Consultation - Viral Fever",
@@ -691,7 +794,9 @@
         "timing": ["After food"]
       }
     ],
-    "tags": ["Pediatrics", "Fever"]
+    "tags": ["Pediatrics", "Fever"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Apollo Pharmacy - Baby Care & Medicines",
@@ -705,9 +810,16 @@
     "CreatedAt": "2025-09-21T12:15:00Z",
     "UpdatedAt": "2025-09-21T12:15:00Z",
     "pharmacy_name": "Apollo Pharmacy - Whitefield",
-    "total_amount": 140.0,
-    "billing_items": [{ "name": "Crocin DS Suspension 60ml", "price": 140.0 }],
-    "tags": ["Pharmacy"]
+    "total_amount": 140,
+    "billing_items": [
+      {
+        "name": "Crocin DS Suspension 60ml",
+        "price": 140
+      }
+    ],
+    "tags": ["Pharmacy"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Ultrasound KUB (Kidney, Ureter, Bladder)",
@@ -726,7 +838,9 @@
     "findings": "Right kidney shows a 4mm non-obstructive calculus in middle calyx. Left kidney normal.",
     "impression": "Small right renal calculus.",
     "procedures": ["USG KUB"],
-    "tags": ["Ultrasound", "Kidney Stone"]
+    "tags": ["Ultrasound", "Kidney Stone"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Gastroenterology OPD Prescription",
@@ -757,7 +871,9 @@
         "timing": ["After food"]
       }
     ],
-    "tags": ["Urology"]
+    "tags": ["Urology"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Urine Routine & Microscopy",
@@ -795,7 +911,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["Urine Test"]
+    "tags": ["Urine Test"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Dental Extraction Consent Form",
@@ -809,7 +927,9 @@
     "CreatedAt": "2025-07-12T14:10:00Z",
     "UpdatedAt": "2025-07-12T14:10:00Z",
     "summary": "Informed consent signed for wisdom tooth extraction under local anesthesia at Clove Dental Clinic.",
-    "tags": ["Dental", "Consent"]
+    "tags": ["Dental", "Consent"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Dental Treatment Rx & Bill",
@@ -840,7 +960,9 @@
         "timing": ["Morning", "Night"]
       }
     ],
-    "tags": ["Dental"]
+    "tags": ["Dental"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "MedPlus Pharmacy Dental Meds",
@@ -854,12 +976,20 @@
     "CreatedAt": "2025-07-13T17:30:00Z",
     "UpdatedAt": "2025-07-13T17:30:00Z",
     "pharmacy_name": "MedPlus Pharmacy",
-    "total_amount": 210.0,
+    "total_amount": 210,
     "billing_items": [
-      { "name": "Ketorol DT Strip of 10", "price": 85.0 },
-      { "name": "Clohex Mouthwash 150ml", "price": 125.0 }
+      {
+        "name": "Ketorol DT Strip of 10",
+        "price": 85
+      },
+      {
+        "name": "Clohex Mouthwash 150ml",
+        "price": 125
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Annual Health Checkup Summary",
@@ -873,7 +1003,9 @@
     "CreatedAt": "2025-05-25T11:00:00Z",
     "UpdatedAt": "2025-05-25T11:00:00Z",
     "summary": "Executive Master Health Checkup Report. Overall health parameters satisfactory; lifestyle modifications advised for border-line lipid levels.",
-    "tags": ["Health Checkup", "Annual"]
+    "tags": ["Health Checkup", "Annual"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Comprehensive Blood Panel",
@@ -911,7 +1043,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["Blood Test"]
+    "tags": ["Blood Test"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Referral to Physiotherapy Clinic",
@@ -927,7 +1061,9 @@
     "doctor_name": "Dr. Prakash Padukone",
     "referred_to": "Qi Spine Clinic",
     "reason_for_referral": "10 sessions of core strengthening and lumbar traction for L4-L5 disc prolapse.",
-    "tags": ["Referral", "Physiotherapy"]
+    "tags": ["Referral", "Physiotherapy"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Manipal Hospital Discharge Summary",
@@ -962,7 +1098,9 @@
         "timing": ["Morning", "Night", "After food"]
       }
     ],
-    "tags": ["Discharge", "Inpatient"]
+    "tags": ["Discharge", "Inpatient"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Manipal Inpatient Final Bill",
@@ -976,15 +1114,26 @@
     "CreatedAt": "2025-01-17T18:00:00Z",
     "UpdatedAt": "2025-01-17T18:00:00Z",
     "hospital_name": "Manipal Hospital - Old Airport Road",
-    "subtotal": 42000.0,
-    "discount": 2000.0,
-    "total_amount": 40000.0,
+    "subtotal": 42000,
+    "discount": 2000,
+    "total_amount": 40000,
     "billing_items": [
-      { "name": "Semi-Private Room Rent (3 Days)", "price": 18000.0 },
-      { "name": "Doctor Visit Charges", "price": 9000.0 },
-      { "name": "Pharmacy & Lab Charges", "price": 13000.0 }
+      {
+        "name": "Semi-Private Room Rent (3 Days)",
+        "price": 18000
+      },
+      {
+        "name": "Doctor Visit Charges",
+        "price": 9000
+      },
+      {
+        "name": "Pharmacy & Lab Charges",
+        "price": 13000
+      }
     ],
-    "tags": ["Hospital Bill"]
+    "tags": ["Hospital Bill"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Wellness Forever Pharmacy Bill",
@@ -998,12 +1147,20 @@
     "CreatedAt": "2025-01-18T19:30:00Z",
     "UpdatedAt": "2025-01-18T19:30:00Z",
     "pharmacy_name": "Wellness Forever",
-    "total_amount": 340.0,
+    "total_amount": 340,
     "billing_items": [
-      { "name": "Econorm Sachets Box of 6", "price": 220.0 },
-      { "name": "ORS Powder Pack of 5", "price": 120.0 }
+      {
+        "name": "Econorm Sachets Box of 6",
+        "price": 220
+      },
+      {
+        "name": "ORS Powder Pack of 5",
+        "price": 120
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Cardiology Follow-Up Consultation",
@@ -1027,7 +1184,9 @@
         "timing": ["Night", "After food"]
       }
     ],
-    "tags": ["Cardiology"]
+    "tags": ["Cardiology"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Vitamin D & B12 Test Report",
@@ -1058,7 +1217,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["Vitamins"]
+    "tags": ["Vitamins"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "General Physician Consultation",
@@ -1082,7 +1243,9 @@
         "timing": ["Morning", "After food"]
       }
     ],
-    "tags": ["Vitamins"]
+    "tags": ["Vitamins"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "2D Echocardiogram Report",
@@ -1101,7 +1264,9 @@
     "findings": "Normal LV systolic function. LVEF = 62%. No regional wall motion abnormality. Valvular structures normal.",
     "impression": "Normal 2D Echo study.",
     "procedures": ["2D Echocardiography with Doppler"],
-    "tags": ["Cardiology", "Echo"]
+    "tags": ["Cardiology", "Echo"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Apollo Diagnostics Echo Bill",
@@ -1115,11 +1280,18 @@
     "CreatedAt": "2024-06-12T16:15:00Z",
     "UpdatedAt": "2024-06-12T16:15:00Z",
     "hospital_name": "Apollo Hospitals",
-    "subtotal": 2800.0,
-    "discount": 0.0,
-    "total_amount": 2800.0,
-    "billing_items": [{ "name": "2D Echo Procedure", "price": 2800.0 }],
-    "tags": ["Bill"]
+    "subtotal": 2800,
+    "discount": 0,
+    "total_amount": 2800,
+    "billing_items": [
+      {
+        "name": "2D Echo Procedure",
+        "price": 2800
+      }
+    ],
+    "tags": ["Bill"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Dermatology Acne Treatment Rx",
@@ -1143,7 +1315,9 @@
         "timing": ["Night"]
       }
     ],
-    "tags": ["Dermatology"]
+    "tags": ["Dermatology"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "ICICI Lombard Health Policy Document",
@@ -1157,7 +1331,9 @@
     "CreatedAt": "2023-11-15T09:00:00Z",
     "UpdatedAt": "2023-11-15T09:00:00Z",
     "summary": "Individual Health Insurance Policy Certificate. Policy Sum Insured: INR 500,000. Valid for 1 year.",
-    "tags": ["Insurance"]
+    "tags": ["Insurance"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Typhoid Fever Treatment Prescription",
@@ -1188,7 +1364,9 @@
         "timing": ["After food"]
       }
     ],
-    "tags": ["Typhoid", "Fever"]
+    "tags": ["Typhoid", "Fever"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Widal Test for Typhoid",
@@ -1219,7 +1397,9 @@
         "status": "High"
       }
     ],
-    "tags": ["Lab Test", "Typhoid"]
+    "tags": ["Lab Test", "Typhoid"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Upcoming Lab Test Booking - Lipid & HbA1c",
@@ -1251,7 +1431,9 @@
       }
     ],
     "tags": ["Upcoming", "Routine Checkup"],
-    "notes": ["Fasting 10-12 hours required before sample collection."]
+    "notes": ["Fasting 10-12 hours required before sample collection."],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Pediatric Consultation - Bronchitis",
@@ -1282,7 +1464,9 @@
         "timing": ["Morning", "Night", "After food"]
       }
     ],
-    "tags": ["Pediatrics", "Bronchitis"]
+    "tags": ["Pediatrics", "Bronchitis"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "MedPlus Pediatric Meds Purchase",
@@ -1296,12 +1480,20 @@
     "CreatedAt": "2026-09-23T11:45:00Z",
     "UpdatedAt": "2026-09-23T11:45:00Z",
     "pharmacy_name": "MedPlus Pharmacy - Indiranagar",
-    "total_amount": 315.0,
+    "total_amount": 315,
     "billing_items": [
-      { "name": "Ascoril LS Syrup 100ml", "price": 125.0 },
-      { "name": "Taxim O 100 Dry Syrup 30ml", "price": 190.0 }
+      {
+        "name": "Ascoril LS Syrup 100ml",
+        "price": 125
+      },
+      {
+        "name": "Taxim O 100 Dry Syrup 30ml",
+        "price": 190
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "HbA1c & Fasting Glucose Follow-up",
@@ -1333,7 +1525,9 @@
       }
     ],
     "tags": ["Diabetes", "Lab Test"],
-    "notes": ["Glycemic control improved compared to previous quarter."]
+    "notes": ["Glycemic control improved compared to previous quarter."],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Max Super Speciality OPD Bill",
@@ -1347,14 +1541,22 @@
     "CreatedAt": "2026-09-05T14:10:00Z",
     "UpdatedAt": "2026-09-05T14:10:00Z",
     "hospital_name": "Max Super Speciality Hospital - Saket",
-    "subtotal": 1800.0,
-    "discount": 0.0,
-    "total_amount": 1800.0,
+    "subtotal": 1800,
+    "discount": 0,
+    "total_amount": 1800,
     "billing_items": [
-      { "name": "Gastroenterology Consultation", "price": 1200.0 },
-      { "name": "Abdominal Ultrasound Registration", "price": 600.0 }
+      {
+        "name": "Gastroenterology Consultation",
+        "price": 1200
+      },
+      {
+        "name": "Abdominal Ultrasound Registration",
+        "price": 600
+      }
     ],
-    "tags": ["Max Healthcare", "OPD Bill"]
+    "tags": ["Max Healthcare", "OPD Bill"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "ENT Sinusitis Follow-up Consultation",
@@ -1385,7 +1587,9 @@
         "timing": ["Night", "After food"]
       }
     ],
-    "tags": ["ENT", "Sinusitis"]
+    "tags": ["ENT", "Sinusitis"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Apollo Pharmacy E-Receipt",
@@ -1399,12 +1603,20 @@
     "CreatedAt": "2026-08-22T10:15:00Z",
     "UpdatedAt": "2026-08-22T10:15:00Z",
     "pharmacy_name": "Apollo Pharmacy - Green Park",
-    "total_amount": 540.0,
+    "total_amount": 540,
     "billing_items": [
-      { "name": "Flomist Nasal Spray 12g", "price": 380.0 },
-      { "name": "Levocet M Strip of 10", "price": 160.0 }
+      {
+        "name": "Flomist Nasal Spray 12g",
+        "price": 380
+      },
+      {
+        "name": "Levocet M Strip of 10",
+        "price": 160
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Liver Function Test (LFT)",
@@ -1443,7 +1655,9 @@
       }
     ],
     "tags": ["LFT", "Liver"],
-    "notes": ["Elevated liver enzymes; ultrasound abdomen recommended."]
+    "notes": ["Elevated liver enzymes; ultrasound abdomen recommended."],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "HRCT Chest Plain Scan",
@@ -1462,7 +1676,9 @@
     "findings": "Mild fibrotic bands in right lower lobe. No acute pulmonary infiltrate or pleural effusion.",
     "impression": "Resolved inflammatory changes in right lung field.",
     "procedures": ["HRCT Chest Non-Contrast"],
-    "tags": ["CT Scan", "Pulmonology"]
+    "tags": ["CT Scan", "Pulmonology"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Narayana Health Inpatient Discharge Summary",
@@ -1497,7 +1713,9 @@
         "timing": ["Morning", "Night", "After food"]
       }
     ],
-    "tags": ["Surgery", "Appendicitis"]
+    "tags": ["Surgery", "Appendicitis"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Narayana Health Final Inpatient Bill",
@@ -1511,15 +1729,26 @@
     "CreatedAt": "2026-07-17T18:00:00Z",
     "UpdatedAt": "2026-07-17T18:00:00Z",
     "hospital_name": "Narayana Health City",
-    "subtotal": 68500.0,
-    "discount": 5000.0,
-    "total_amount": 63500.0,
+    "subtotal": 68500,
+    "discount": 5000,
+    "total_amount": 63500,
     "billing_items": [
-      { "name": "OT Charges & Anesthesia", "price": 28000.0 },
-      { "name": "Private Room Tariff (5 Days)", "price": 22500.0 },
-      { "name": "Pharmacy & Surgical Consumables", "price": 18000.0 }
+      {
+        "name": "OT Charges & Anesthesia",
+        "price": 28000
+      },
+      {
+        "name": "Private Room Tariff (5 Days)",
+        "price": 22500
+      },
+      {
+        "name": "Pharmacy & Surgical Consumables",
+        "price": 18000
+      }
     ],
-    "tags": ["Hospital Bill"]
+    "tags": ["Hospital Bill"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Referral to Pulmonologist",
@@ -1535,7 +1764,9 @@
     "doctor_name": "Dr. Ananya Roy",
     "referred_to": "Dr. Zarir Udwadia (Hinduja Hospital)",
     "reason_for_referral": "Evaluation of persistent cough post-viral infection and HRCT fibrotic changes.",
-    "tags": ["Referral", "Pulmonology"]
+    "tags": ["Referral", "Pulmonology"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Dermatology Eczema Prescription",
@@ -1566,7 +1797,9 @@
         "timing": ["Night", "After food"]
       }
     ],
-    "tags": ["Dermatology", "Eczema"]
+    "tags": ["Dermatology", "Eczema"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Wellness Forever Chemist Purchase",
@@ -1580,12 +1813,20 @@
     "CreatedAt": "2026-06-20T09:40:00Z",
     "UpdatedAt": "2026-06-20T09:40:00Z",
     "pharmacy_name": "Wellness Forever - Chembur",
-    "total_amount": 620.0,
+    "total_amount": 620,
     "billing_items": [
-      { "name": "Tacroz Ointment 20g", "price": 540.0 },
-      { "name": "Atarax 10mg Strip of 15", "price": 80.0 }
+      {
+        "name": "Tacroz Ointment 20g",
+        "price": 540
+      },
+      {
+        "name": "Atarax 10mg Strip of 15",
+        "price": 80
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Renal Function Test (RFT)",
@@ -1623,7 +1864,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["RFT", "Kidney"]
+    "tags": ["RFT", "Kidney"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "HDFC ERGO Cashless Health Card & Policy",
@@ -1637,7 +1880,9 @@
     "CreatedAt": "2026-05-21T10:00:00Z",
     "UpdatedAt": "2026-05-21T10:00:00Z",
     "summary": "Optima Secure Family Floater Policy Certificate. Sum Insured: INR 1,500,000. Valid through May 2027.",
-    "tags": ["Insurance", "Policy"]
+    "tags": ["Insurance", "Policy"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "General Consultation - Acute Gastritis",
@@ -1668,7 +1913,9 @@
         "timing": ["After food"]
       }
     ],
-    "tags": ["Gastritis"]
+    "tags": ["Gastritis"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "MedPlus Chemist Bill",
@@ -1682,12 +1929,20 @@
     "CreatedAt": "2026-05-11T14:30:00Z",
     "UpdatedAt": "2026-05-11T14:30:00Z",
     "pharmacy_name": "MedPlus Pharmacy",
-    "total_amount": 290.0,
+    "total_amount": 290,
     "billing_items": [
-      { "name": "Rabekind 20 Strip of 10", "price": 110.0 },
-      { "name": "Mucaine Gel 200ml", "price": 180.0 }
+      {
+        "name": "Rabekind 20 Strip of 10",
+        "price": 110
+      },
+      {
+        "name": "Mucaine Gel 200ml",
+        "price": 180
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "USG Whole Abdomen & Pelvis",
@@ -1706,7 +1961,9 @@
     "findings": "Liver shows grade I fatty infiltration. Gallbladder, pancreas, spleen, and kidneys are normal in size and signal.",
     "impression": "Grade I Fatty Liver.",
     "procedures": ["USG Abdomen & Pelvis"],
-    "tags": ["Ultrasound", "Fatty Liver"]
+    "tags": ["Ultrasound", "Fatty Liver"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Cardiology Consultation - Hypertension Review",
@@ -1730,7 +1987,9 @@
         "timing": ["Morning", "Before food"]
       }
     ],
-    "tags": ["Cardiology", "Hypertension"]
+    "tags": ["Cardiology", "Hypertension"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Ophthalmology Eye Examination Consent",
@@ -1744,7 +2003,9 @@
     "CreatedAt": "2026-03-20T09:30:00Z",
     "UpdatedAt": "2026-03-20T09:30:00Z",
     "summary": "Informed consent for pupil dilation and fluorescein angiography at Eye Foundation Hospital.",
-    "tags": ["Ophthalmology", "Consent"]
+    "tags": ["Ophthalmology", "Consent"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Retinal Angiography Diagnostic Report",
@@ -1763,7 +2024,9 @@
     "findings": "Macula intact bilaterally. No diabetic microaneurysms or hypertensive retinopathy features observed.",
     "impression": "Normal bilateral fundus study.",
     "procedures": ["Fundus Fluorescein Angiography"],
-    "tags": ["Eye Care", "Fundus"]
+    "tags": ["Eye Care", "Fundus"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Apollo Pharmacy Cash Bill",
@@ -1777,12 +2040,20 @@
     "CreatedAt": "2026-03-01T18:15:00Z",
     "UpdatedAt": "2026-03-01T18:15:00Z",
     "pharmacy_name": "Apollo Pharmacy - Indiranagar",
-    "total_amount": 410.0,
+    "total_amount": 410,
     "billing_items": [
-      { "name": "Telmikind AM Strip of 15", "price": 210.0 },
-      { "name": "Atorva 10 Strip of 15", "price": 200.0 }
+      {
+        "name": "Telmikind AM Strip of 15",
+        "price": 210
+      },
+      {
+        "name": "Atorva 10 Strip of 15",
+        "price": 200
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Orthopedic Knee Arthroscopy Discharge Note",
@@ -1810,7 +2081,9 @@
         "timing": ["Morning", "After food"]
       }
     ],
-    "tags": ["Surgery", "Orthopedics"]
+    "tags": ["Surgery", "Orthopedics"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Fortis Hospital Inpatient Bill",
@@ -1824,15 +2097,26 @@
     "CreatedAt": "2026-02-13T17:30:00Z",
     "UpdatedAt": "2026-02-13T17:30:00Z",
     "hospital_name": "Fortis Hospital - Bannerghatta",
-    "subtotal": 52000.0,
-    "discount": 4000.0,
-    "total_amount": 48000.0,
+    "subtotal": 52000,
+    "discount": 4000,
+    "total_amount": 48000,
     "billing_items": [
-      { "name": "Arthroscopy OT Charges", "price": 25000.0 },
-      { "name": "Room Rent (2 Days)", "price": 12000.0 },
-      { "name": "Physiotherapy & Nursing", "price": 11000.0 }
+      {
+        "name": "Arthroscopy OT Charges",
+        "price": 25000
+      },
+      {
+        "name": "Room Rent (2 Days)",
+        "price": 12000
+      },
+      {
+        "name": "Physiotherapy & Nursing",
+        "price": 11000
+      }
     ],
-    "tags": ["Hospital Bill"]
+    "tags": ["Hospital Bill"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Vitamin Profile Test Report",
@@ -1863,7 +2147,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["Vitamins", "Lab Test"]
+    "tags": ["Vitamins", "Lab Test"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "General Physician Consultation Rx",
@@ -1887,7 +2173,9 @@
         "timing": ["Morning", "After food"]
       }
     ],
-    "tags": ["Vitamins"]
+    "tags": ["Vitamins"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "MedPlus Pharmacy Receipt",
@@ -1901,9 +2189,16 @@
     "CreatedAt": "2026-01-29T12:20:00Z",
     "UpdatedAt": "2026-01-29T12:20:00Z",
     "pharmacy_name": "MedPlus Pharmacy",
-    "total_amount": 240.0,
-    "billing_items": [{ "name": "Tayo 60K Strip of 4", "price": 240.0 }],
-    "tags": ["Pharmacy"]
+    "total_amount": 240,
+    "billing_items": [
+      {
+        "name": "Tayo 60K Strip of 4",
+        "price": 240
+      }
+    ],
+    "tags": ["Pharmacy"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Referral for Knee MRI",
@@ -1919,7 +2214,9 @@
     "doctor_name": "Dr. Prakash Padukone",
     "referred_to": "Medanta Imaging Center",
     "reason_for_referral": "Evaluation of persistent left knee pain and suspected meniscus injury.",
-    "tags": ["Referral", "Orthopedics"]
+    "tags": ["Referral", "Orthopedics"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "MRI Left Knee Joint",
@@ -1938,7 +2235,9 @@
     "findings": "Grade III vertical tear in the posterior horn of medial meniscus. ACL and PCL intact.",
     "impression": "Medial meniscus tear requiring orthopedic evaluation.",
     "procedures": ["MRI Knee Joint Plain"],
-    "tags": ["MRI", "Orthopedics"]
+    "tags": ["MRI", "Orthopedics"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Dental Scaling & Polishing Bill & Note",
@@ -1962,7 +2261,9 @@
         "timing": ["Morning", "Night"]
       }
     ],
-    "tags": ["Dental"]
+    "tags": ["Dental"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Clove Dental Payment Receipt",
@@ -1976,12 +2277,20 @@
     "CreatedAt": "2025-12-18T15:30:00Z",
     "UpdatedAt": "2025-12-18T15:30:00Z",
     "pharmacy_name": "Clove Dental In-House Pharmacy",
-    "total_amount": 1850.0,
+    "total_amount": 1850,
     "billing_items": [
-      { "name": "Ultrasonic Scaling & Polishing", "price": 1700.0 },
-      { "name": "Hexidine Mouthwash 150ml", "price": 150.0 }
+      {
+        "name": "Ultrasonic Scaling & Polishing",
+        "price": 1700
+      },
+      {
+        "name": "Hexidine Mouthwash 150ml",
+        "price": 150
+      }
     ],
-    "tags": ["Dental Bill"]
+    "tags": ["Dental Bill"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Complete Blood Count (CBC) Checkup",
@@ -2019,7 +2328,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["CBC", "Lab Test"]
+    "tags": ["CBC", "Lab Test"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Urology OPD Consultation",
@@ -2043,7 +2354,9 @@
         "timing": ["After food"]
       }
     ],
-    "tags": ["Urology"]
+    "tags": ["Urology"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Wellness Forever Pharmacy E-Bill",
@@ -2057,9 +2370,16 @@
     "CreatedAt": "2025-11-05T13:00:00Z",
     "UpdatedAt": "2025-11-05T13:00:00Z",
     "pharmacy_name": "Wellness Forever - Powai",
-    "total_amount": 145.0,
-    "billing_items": [{ "name": "Alkasol Syrup 100ml", "price": 145.0 }],
-    "tags": ["Pharmacy"]
+    "total_amount": 145,
+    "billing_items": [
+      {
+        "name": "Alkasol Syrup 100ml",
+        "price": 145
+      }
+    ],
+    "tags": ["Pharmacy"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Dengue Fever Screening Test",
@@ -2093,7 +2413,9 @@
     "tags": ["Dengue", "Fever"],
     "notes": [
       "Thrombocytopenia detected; daily platelet count monitoring advised."
-    ]
+    ],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Apollo Hospitals Fever Consultation",
@@ -2124,7 +2446,9 @@
         "timing": ["Throughout day"]
       }
     ],
-    "tags": ["Fever", "Pediatrics"]
+    "tags": ["Fever", "Pediatrics"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Apollo Pharmacy Cash Memo",
@@ -2138,12 +2462,20 @@
     "CreatedAt": "2025-10-15T11:30:00Z",
     "UpdatedAt": "2025-10-15T11:30:00Z",
     "pharmacy_name": "Apollo Pharmacy - Koramangala",
-    "total_amount": 180.0,
+    "total_amount": 180,
     "billing_items": [
-      { "name": "Dolo 650 Strip of 15", "price": 30.0 },
-      { "name": "Electral Sachets Box of 5", "price": 150.0 }
+      {
+        "name": "Dolo 650 Strip of 15",
+        "price": 30
+      },
+      {
+        "name": "Electral Sachets Box of 5",
+        "price": 150
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Spine & Joint Medical History Record",
@@ -2157,7 +2489,9 @@
     "CreatedAt": "2025-09-08T14:00:00Z",
     "UpdatedAt": "2025-09-08T14:00:00Z",
     "summary": "Consolidated spinal health record documenting conservative management, MRI results, and physiotherapy sessions for L4-L5 disc protrusion.",
-    "tags": ["Medical Record", "Spine"]
+    "tags": ["Medical Record", "Spine"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Thyroid Function Test (TFT)",
@@ -2195,7 +2529,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["Thyroid", "Lab Test"]
+    "tags": ["Thyroid", "Lab Test"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Max Healthcare OPD Receipt",
@@ -2209,13 +2545,18 @@
     "CreatedAt": "2025-07-28T16:10:00Z",
     "UpdatedAt": "2025-07-28T16:10:00Z",
     "hospital_name": "Max Super Speciality Hospital - Saket",
-    "subtotal": 1500.0,
-    "discount": 0.0,
-    "total_amount": 1500.0,
+    "subtotal": 1500,
+    "discount": 0,
+    "total_amount": 1500,
     "billing_items": [
-      { "name": "Cardiology Consultation Fee", "price": 1500.0 }
+      {
+        "name": "Cardiology Consultation Fee",
+        "price": 1500
+      }
     ],
-    "tags": ["Max Healthcare", "OPD Bill"]
+    "tags": ["Max Healthcare", "OPD Bill"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Orthopedic Knee Pain Rx",
@@ -2246,7 +2587,9 @@
         "timing": ["Morning", "Night"]
       }
     ],
-    "tags": ["Orthopedics"]
+    "tags": ["Orthopedics"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "MedPlus Pharmacy Purchase",
@@ -2260,12 +2603,20 @@
     "CreatedAt": "2025-07-04T12:30:00Z",
     "UpdatedAt": "2025-07-04T12:30:00Z",
     "pharmacy_name": "MedPlus Pharmacy",
-    "total_amount": 380.0,
+    "total_amount": 380,
     "billing_items": [
-      { "name": "Chymoral Forte Strip of 10", "price": 260.0 },
-      { "name": "Volini Gel 50g", "price": 120.0 }
+      {
+        "name": "Chymoral Forte Strip of 10",
+        "price": 260
+      },
+      {
+        "name": "Volini Gel 50g",
+        "price": 120
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Lipid Profile Diagnostic Report",
@@ -2310,7 +2661,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["Lipid Profile", "Cholesterol"]
+    "tags": ["Lipid Profile", "Cholesterol"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Star Health Insurance Endorsement Letter",
@@ -2324,7 +2677,9 @@
     "CreatedAt": "2025-05-15T10:00:00Z",
     "UpdatedAt": "2025-05-15T10:00:00Z",
     "summary": "Policy endorsement confirming addition of dependent spouse under Star Comprehensive Health Insurance Plan.",
-    "tags": ["Insurance"]
+    "tags": ["Insurance"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Pediatric Routine Consultation",
@@ -2348,7 +2703,9 @@
         "timing": ["Morning", "After food"]
       }
     ],
-    "tags": ["Pediatrics"]
+    "tags": ["Pediatrics"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Apollo Pharmacy Baby Care Purchase",
@@ -2362,9 +2719,16 @@
     "CreatedAt": "2025-04-22T12:15:00Z",
     "UpdatedAt": "2025-04-22T12:15:00Z",
     "pharmacy_name": "Apollo Pharmacy - Whitefield",
-    "total_amount": 135.0,
-    "billing_items": [{ "name": "Zincovit Drops 15ml", "price": 135.0 }],
-    "tags": ["Pharmacy"]
+    "total_amount": 135,
+    "billing_items": [
+      {
+        "name": "Zincovit Drops 15ml",
+        "price": 135
+      }
+    ],
+    "tags": ["Pharmacy"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Chest Radiography (PA View)",
@@ -2383,7 +2747,9 @@
     "findings": "Both lung fields are clear. Costophrenic angles are sharp. Cardiac size is within normal limits.",
     "impression": "Normal chest radiograph.",
     "procedures": ["X-Ray Chest PA View"],
-    "tags": ["X-Ray"]
+    "tags": ["X-Ray"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Acute Bronchitis Prescription",
@@ -2414,7 +2780,9 @@
         "timing": ["After food"]
       }
     ],
-    "tags": ["Respiratory"]
+    "tags": ["Respiratory"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Wellness Forever Chemist Receipt",
@@ -2428,12 +2796,20 @@
     "CreatedAt": "2025-03-15T11:45:00Z",
     "UpdatedAt": "2025-03-15T11:45:00Z",
     "pharmacy_name": "Wellness Forever",
-    "total_amount": 265.0,
+    "total_amount": 265,
     "billing_items": [
-      { "name": "Azee 500 Strip of 3", "price": 135.0 },
-      { "name": "Grilinctus BM Syrup 100ml", "price": 130.0 }
+      {
+        "name": "Azee 500 Strip of 3",
+        "price": 135
+      },
+      {
+        "name": "Grilinctus BM Syrup 100ml",
+        "price": 130
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Master Health Checkup Diagnostic Report",
@@ -2471,7 +2847,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["Health Checkup"]
+    "tags": ["Health Checkup"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Upcoming Cardiology Review & ECG",
@@ -2496,7 +2874,9 @@
       }
     ],
     "tags": ["Cardiology", "Follow-up"],
-    "notes": ["Scheduled baseline check for Q4 cholesterol maintenance."]
+    "notes": ["Scheduled baseline check for Q4 cholesterol maintenance."],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Routine Pediatric Checkup Rx",
@@ -2520,7 +2900,9 @@
         "timing": ["Morning", "Night", "After food"]
       }
     ],
-    "tags": ["Pediatrics", "Fever"]
+    "tags": ["Pediatrics", "Fever"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Apollo Pharmacy Cash Memo",
@@ -2534,9 +2916,16 @@
     "CreatedAt": "2026-09-24T12:00:00Z",
     "UpdatedAt": "2026-09-24T12:00:00Z",
     "pharmacy_name": "Apollo Pharmacy - Jayanagar",
-    "total_amount": 95.0,
-    "billing_items": [{ "name": "Ibugesic Plus Syrup 100ml", "price": 95.0 }],
-    "tags": ["Pharmacy"]
+    "total_amount": 95,
+    "billing_items": [
+      {
+        "name": "Ibugesic Plus Syrup 100ml",
+        "price": 95
+      }
+    ],
+    "tags": ["Pharmacy"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Complete Blood Count & ESR",
@@ -2567,7 +2956,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["Lab Test", "Routine"]
+    "tags": ["Lab Test", "Routine"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Gastroenterology Follow-up Consultation",
@@ -2591,7 +2982,9 @@
         "timing": ["Morning", "Before food"]
       }
     ],
-    "tags": ["Gastroenterology"]
+    "tags": ["Gastroenterology"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Wellness Forever Chemist Receipt",
@@ -2605,9 +2998,16 @@
     "CreatedAt": "2026-09-03T10:10:00Z",
     "UpdatedAt": "2026-09-03T10:10:00Z",
     "pharmacy_name": "Wellness Forever - Saket",
-    "total_amount": 210.0,
-    "billing_items": [{ "name": "Pantocid D SR Strip of 15", "price": 210.0 }],
-    "tags": ["Pharmacy"]
+    "total_amount": 210,
+    "billing_items": [
+      {
+        "name": "Pantocid D SR Strip of 15",
+        "price": 210
+      }
+    ],
+    "tags": ["Pharmacy"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Typhoid Widal Diagnostic Test",
@@ -2641,7 +3041,9 @@
     "tags": ["Typhoid", "Fever"],
     "notes": [
       "Titre elevated consistent with active Salmonella enterica infection."
-    ]
+    ],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Inpatient Discharge - Dengue Management",
@@ -2669,7 +3071,9 @@
         "timing": ["After food"]
       }
     ],
-    "tags": ["Dengue", "Discharge Summary"]
+    "tags": ["Dengue", "Discharge Summary"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Manipal Hospital Final Billing Voucher",
@@ -2683,15 +3087,26 @@
     "CreatedAt": "2026-08-15T13:30:00Z",
     "UpdatedAt": "2026-08-15T13:30:00Z",
     "hospital_name": "Manipal Hospital - Old Airport Road",
-    "subtotal": 42000.0,
-    "discount": 2000.0,
-    "total_amount": 40000.0,
+    "subtotal": 42000,
+    "discount": 2000,
+    "total_amount": 40000,
     "billing_items": [
-      { "name": "Semi-Private Room Tariff (5 Days)", "price": 20000.0 },
-      { "name": "Nursing & Lab Charges", "price": 14000.0 },
-      { "name": "Pharmacy Consumables", "price": 8000.0 }
+      {
+        "name": "Semi-Private Room Tariff (5 Days)",
+        "price": 20000
+      },
+      {
+        "name": "Nursing & Lab Charges",
+        "price": 14000
+      },
+      {
+        "name": "Pharmacy Consumables",
+        "price": 8000
+      }
     ],
-    "tags": ["Hospital Bill"]
+    "tags": ["Hospital Bill"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Dermatology Acne Treatment Rx",
@@ -2715,7 +3130,9 @@
         "timing": ["Night", "At bedtime"]
       }
     ],
-    "tags": ["Dermatology"]
+    "tags": ["Dermatology"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "X-Ray Lumbar Spine (AP & Lateral)",
@@ -2734,7 +3151,9 @@
     "findings": "Mild degenerative changes at L4-L5 level with marginal osteophytes. Intervertebral disc space preserved.",
     "impression": "Mild Lumbar Spondylosis.",
     "procedures": ["X-Ray Lumbar Spine AP/Lat"],
-    "tags": ["X-Ray", "Orthopedics"]
+    "tags": ["X-Ray", "Orthopedics"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Urine Routine & Microscopy",
@@ -2765,7 +3184,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["Urine Test"]
+    "tags": ["Urine Test"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "ENT Sinusitis Follow-up Consultation",
@@ -2789,7 +3210,9 @@
         "timing": ["Morning", "After food"]
       }
     ],
-    "tags": ["ENT", "Allergy"]
+    "tags": ["ENT", "Allergy"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "MedPlus Pharmacy Purchase Memo",
@@ -2803,9 +3226,16 @@
     "CreatedAt": "2026-06-12T11:45:00Z",
     "UpdatedAt": "2026-06-12T11:45:00Z",
     "pharmacy_name": "MedPlus Pharmacy",
-    "total_amount": 198.0,
-    "billing_items": [{ "name": "Allegra 120mg Strip of 10", "price": 198.0 }],
-    "tags": ["Pharmacy"]
+    "total_amount": 198,
+    "billing_items": [
+      {
+        "name": "Allegra 120mg Strip of 10",
+        "price": 198
+      }
+    ],
+    "tags": ["Pharmacy"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Referral to Gastro-Surgeon",
@@ -2821,7 +3251,9 @@
     "doctor_name": "Dr. Ananya Roy",
     "referred_to": "Dr. Adarsh Chaudhary (Medanta)",
     "reason_for_referral": "Evaluation for laparoscopic cholecystectomy due to symptomatic cholelithiasis.",
-    "tags": ["Referral", "Surgery"]
+    "tags": ["Referral", "Surgery"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "USG Gallbladder & Biliary Tree",
@@ -2840,7 +3272,9 @@
     "findings": "Gallbladder distended with multiple calculus, largest measuring 8.5mm. Gallbladder wall thickness is 3.8mm.",
     "impression": "Calculous Cholecystitis.",
     "procedures": ["Ultrasound Abdomen Upper"],
-    "tags": ["Ultrasound", "Gallstones"]
+    "tags": ["Ultrasound", "Gallstones"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Annual Health Checkup Insurance Waiver",
@@ -2854,7 +3288,9 @@
     "CreatedAt": "2026-05-04T09:15:00Z",
     "UpdatedAt": "2026-05-04T09:15:00Z",
     "summary": "Patient authorization consent for corporate health checkup data sharing with ICICI Lombard Insurance.",
-    "tags": ["Consent", "Insurance"]
+    "tags": ["Consent", "Insurance"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Comprehensive Lipid & Cardiac Risk Marker",
@@ -2885,7 +3321,9 @@
         "status": "High"
       }
     ],
-    "tags": ["Lipid Profile", "Cardiology"]
+    "tags": ["Lipid Profile", "Cardiology"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Antihypertensive Medication Prescription",
@@ -2909,7 +3347,9 @@
         "timing": ["Night", "After food"]
       }
     ],
-    "tags": ["Cardiology"]
+    "tags": ["Cardiology"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Apollo Pharmacy Bill",
@@ -2923,9 +3363,16 @@
     "CreatedAt": "2026-04-20T12:30:00Z",
     "UpdatedAt": "2026-04-20T12:30:00Z",
     "pharmacy_name": "Apollo Pharmacy",
-    "total_amount": 285.0,
-    "billing_items": [{ "name": "Rosuvas 10 Strip of 15", "price": 285.0 }],
-    "tags": ["Pharmacy"]
+    "total_amount": 285,
+    "billing_items": [
+      {
+        "name": "Rosuvas 10 Strip of 15",
+        "price": 285
+      }
+    ],
+    "tags": ["Pharmacy"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Max Healthcare Emergency Room Bill",
@@ -2939,14 +3386,22 @@
     "CreatedAt": "2026-03-30T22:00:00Z",
     "UpdatedAt": "2026-03-30T22:00:00Z",
     "hospital_name": "Max Super Speciality Hospital",
-    "subtotal": 4500.0,
-    "discount": 0.0,
-    "total_amount": 4500.0,
+    "subtotal": 4500,
+    "discount": 0,
+    "total_amount": 4500,
     "billing_items": [
-      { "name": "ER Triage & Consultation", "price": 2500.0 },
-      { "name": "IV Medication & Monitoring", "price": 2000.0 }
+      {
+        "name": "ER Triage & Consultation",
+        "price": 2500
+      },
+      {
+        "name": "IV Medication & Monitoring",
+        "price": 2000
+      }
     ],
-    "tags": ["Emergency", "Max Healthcare"]
+    "tags": ["Emergency", "Max Healthcare"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Ophthalmology Prescription - Presbyopia",
@@ -2970,7 +3425,9 @@
         "timing": ["Throughout day"]
       }
     ],
-    "tags": ["Ophthalmology", "Eye Care"]
+    "tags": ["Ophthalmology", "Eye Care"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Narayana Nethralaya Pharmacy Bill",
@@ -2984,9 +3441,16 @@
     "CreatedAt": "2026-03-11T15:00:00Z",
     "UpdatedAt": "2026-03-11T15:00:00Z",
     "pharmacy_name": "Narayana Nethralaya Pharmacy",
-    "total_amount": 160.0,
-    "billing_items": [{ "name": "Refresh Tears 10ml", "price": 160.0 }],
-    "tags": ["Pharmacy"]
+    "total_amount": 160,
+    "billing_items": [
+      {
+        "name": "Refresh Tears 10ml",
+        "price": 160
+      }
+    ],
+    "tags": ["Pharmacy"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Comprehensive Renal Panel",
@@ -3017,7 +3481,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["Kidney", "Lab Test"]
+    "tags": ["Kidney", "Lab Test"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Post-Appendectomy Follow-up Rx",
@@ -3041,7 +3507,9 @@
         "timing": ["Morning", "Before food"]
       }
     ],
-    "tags": ["Surgery", "Follow-up"]
+    "tags": ["Surgery", "Follow-up"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "General Health Insurance Policy Schedule",
@@ -3055,7 +3523,9 @@
     "CreatedAt": "2026-01-18T10:00:00Z",
     "UpdatedAt": "2026-01-18T10:00:00Z",
     "summary": "Care Health Insurance Policy Renewal Schedule for Sum Insured of INR 1,000,000.",
-    "tags": ["Insurance"]
+    "tags": ["Insurance"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Paediatric Vaccination Record & Receipt",
@@ -3080,7 +3550,9 @@
       }
     ],
     "procedures": ["MMR Vaccine Dose 1"],
-    "tags": ["Vaccination", "Pediatrics"]
+    "tags": ["Vaccination", "Pediatrics"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Rainbow Children's Hospital OPD Voucher",
@@ -3094,14 +3566,22 @@
     "CreatedAt": "2026-01-05T11:30:00Z",
     "UpdatedAt": "2026-01-05T11:30:00Z",
     "hospital_name": "Rainbow Children's Hospital",
-    "subtotal": 2200.0,
-    "discount": 0.0,
-    "total_amount": 2200.0,
+    "subtotal": 2200,
+    "discount": 0,
+    "total_amount": 2200,
     "billing_items": [
-      { "name": "Pediatric Consultation", "price": 1000.0 },
-      { "name": "MMR Vaccine Charge", "price": 1200.0 }
+      {
+        "name": "Pediatric Consultation",
+        "price": 1000
+      },
+      {
+        "name": "MMR Vaccine Charge",
+        "price": 1200
+      }
     ],
-    "tags": ["Medical Bill"]
+    "tags": ["Medical Bill"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Elective Laparoscopic Cholecystectomy Discharge",
@@ -3129,7 +3609,9 @@
         "timing": ["After food"]
       }
     ],
-    "tags": ["Discharge Summary", "Surgery"]
+    "tags": ["Discharge Summary", "Surgery"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Medanta Hospital Inpatient Bill",
@@ -3143,15 +3625,26 @@
     "CreatedAt": "2025-12-21T15:30:00Z",
     "UpdatedAt": "2025-12-21T15:30:00Z",
     "hospital_name": "Medanta - The Medicity",
-    "subtotal": 85000.0,
-    "discount": 5000.0,
-    "total_amount": 80000.0,
+    "subtotal": 85000,
+    "discount": 5000,
+    "total_amount": 80000,
     "billing_items": [
-      { "name": "Operation Theatre & Anesthesia", "price": 45000.0 },
-      { "name": "Deluxe Room Rent (2 Days)", "price": 20000.0 },
-      { "name": "Surgical Supplies", "price": 20000.0 }
+      {
+        "name": "Operation Theatre & Anesthesia",
+        "price": 45000
+      },
+      {
+        "name": "Deluxe Room Rent (2 Days)",
+        "price": 20000
+      },
+      {
+        "name": "Surgical Supplies",
+        "price": 20000
+      }
     ],
-    "tags": ["Hospital Bill"]
+    "tags": ["Hospital Bill"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "24-Hour Holter ECG Monitoring Report",
@@ -3170,7 +3663,9 @@
     "findings": "Predominant sinus rhythm throughout monitoring period. Average heart rate 72 bpm. Isolated PACs observed.",
     "impression": "Normal 24-hour ambulatory ECG study.",
     "procedures": ["24-Hour Holter Monitoring"],
-    "tags": ["ECG", "Cardiology"]
+    "tags": ["ECG", "Cardiology"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Dermatology Eczema Maintenance Rx",
@@ -3194,7 +3689,9 @@
         "timing": ["After bath"]
       }
     ],
-    "tags": ["Dermatology"]
+    "tags": ["Dermatology"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Wellness Forever Chemist Memo",
@@ -3208,9 +3705,16 @@
     "CreatedAt": "2025-11-19T12:00:00Z",
     "UpdatedAt": "2025-11-19T12:00:00Z",
     "pharmacy_name": "Wellness Forever",
-    "total_amount": 420.0,
-    "billing_items": [{ "name": "Cetaphil Cream 250g", "price": 420.0 }],
-    "tags": ["Pharmacy"]
+    "total_amount": 420,
+    "billing_items": [
+      {
+        "name": "Cetaphil Cream 250g",
+        "price": 420
+      }
+    ],
+    "tags": ["Pharmacy"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Glycated Hemoglobin (HbA1c) Screening",
@@ -3244,7 +3748,9 @@
     "tags": ["Diabetes", "Lab Test"],
     "notes": [
       "Indicates early diabetic range; lifestyle modifications and Metformin suggested."
-    ]
+    ],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Diabetic Management Consultation",
@@ -3268,7 +3774,9 @@
         "timing": ["Morning", "Night", "After food"]
       }
     ],
-    "tags": ["Diabetes"]
+    "tags": ["Diabetes"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "MedPlus Pharmacy Bill",
@@ -3282,11 +3790,16 @@
     "CreatedAt": "2025-10-29T11:30:00Z",
     "UpdatedAt": "2025-10-29T11:30:00Z",
     "pharmacy_name": "MedPlus Pharmacy",
-    "total_amount": 140.0,
+    "total_amount": 140,
     "billing_items": [
-      { "name": "Glycomet 500 SR Strip of 20", "price": 140.0 }
+      {
+        "name": "Glycomet 500 SR Strip of 20",
+        "price": 140
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Lumbar Spine MRI Scan",
@@ -3305,7 +3818,9 @@
     "findings": "Posterior disc protrusion at L4-L5 causing moderate thecal sac compression and nerve root impingement.",
     "impression": "L4-L5 Lumbar Disc Protrusion.",
     "procedures": ["MRI Lumbar Spine Non-Contrast"],
-    "tags": ["MRI", "Spine"]
+    "tags": ["MRI", "Spine"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Referral to Spine Specialist",
@@ -3321,7 +3836,9 @@
     "doctor_name": "Dr. Anupama Rao",
     "referred_to": "Dr. H. N. Bajaj (Max Healthcare)",
     "reason_for_referral": "Evaluation for chronic low back pain with left lower limb radiculopathy.",
-    "tags": ["Referral", "Spine"]
+    "tags": ["Referral", "Spine"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Allergy & Serum IgE Level Panel",
@@ -3345,7 +3862,9 @@
         "status": "High"
       }
     ],
-    "tags": ["Allergy", "Lab Test"]
+    "tags": ["Allergy", "Lab Test"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Acute Gastroenteritis OPD Rx",
@@ -3376,7 +3895,9 @@
         "timing": ["After food"]
       }
     ],
-    "tags": ["Gastroenterology"]
+    "tags": ["Gastroenterology"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Apollo Pharmacy Cash Memo",
@@ -3390,12 +3911,20 @@
     "CreatedAt": "2025-08-11T14:30:00Z",
     "UpdatedAt": "2025-08-11T14:30:00Z",
     "pharmacy_name": "Apollo Pharmacy",
-    "total_amount": 230.0,
+    "total_amount": 230,
     "billing_items": [
-      { "name": "Norflox TZ Strip of 10", "price": 110.0 },
-      { "name": "Econorm Box of 6", "price": 120.0 }
+      {
+        "name": "Norflox TZ Strip of 10",
+        "price": 110
+      },
+      {
+        "name": "Econorm Box of 6",
+        "price": 120
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Complete Serum Electrolytes Panel",
@@ -3433,7 +3962,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["Electrolytes", "Lab Test"]
+    "tags": ["Electrolytes", "Lab Test"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Pediatric Growth & Nutrition Record",
@@ -3447,7 +3978,9 @@
     "CreatedAt": "2025-06-18T10:00:00Z",
     "UpdatedAt": "2025-06-18T10:00:00Z",
     "summary": "Developmental milestone check and growth percentile charts at 18 months of age.",
-    "tags": ["Pediatrics", "Medical Record"]
+    "tags": ["Pediatrics", "Medical Record"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Orthopedic Sprain Consultation",
@@ -3471,7 +4004,9 @@
         "timing": ["Morning", "Night", "After food"]
       }
     ],
-    "tags": ["Orthopedics"]
+    "tags": ["Orthopedics"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "MedPlus Chemist Purchase Bill",
@@ -3485,9 +4020,16 @@
     "CreatedAt": "2025-05-30T17:15:00Z",
     "UpdatedAt": "2025-05-30T17:15:00Z",
     "pharmacy_name": "MedPlus Pharmacy",
-    "total_amount": 115.0,
-    "billing_items": [{ "name": "ZeroDol SP Strip of 10", "price": 115.0 }],
-    "tags": ["Pharmacy"]
+    "total_amount": 115,
+    "billing_items": [
+      {
+        "name": "ZeroDol SP Strip of 10",
+        "price": 115
+      }
+    ],
+    "tags": ["Pharmacy"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Ankle Joint X-Ray (AP & Lateral)",
@@ -3506,7 +4048,9 @@
     "findings": "No bony fracture or dislocation detected. Soft tissue swelling seen over lateral malleolus.",
     "impression": "Soft tissue sprain right ankle joint.",
     "procedures": ["X-Ray Right Ankle AP/Lat"],
-    "tags": ["X-Ray", "Orthopedics"]
+    "tags": ["X-Ray", "Orthopedics"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Star Health Claim Pre-Authorization Consent",
@@ -3520,7 +4064,9 @@
     "CreatedAt": "2025-04-10T11:00:00Z",
     "UpdatedAt": "2025-04-10T11:00:00Z",
     "summary": "Third Party Administrator (TPA) cashless authorization consent form for planned outpatient procedure.",
-    "tags": ["Consent", "Insurance"]
+    "tags": ["Consent", "Insurance"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Dental X-Ray (OPG Panorama)",
@@ -3539,7 +4085,9 @@
     "findings": "Impacted mandibular right third molar (38). No apical pathology or root resorption seen.",
     "impression": "Impacted Wisdom Tooth 38.",
     "procedures": ["Orthopantomogram (OPG)"],
-    "tags": ["Dental", "X-Ray"]
+    "tags": ["Dental", "X-Ray"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Wisdom Tooth Extraction OPD Note",
@@ -3571,7 +4119,9 @@
       }
     ],
     "procedures": ["Surgical Extraction Tooth 38"],
-    "tags": ["Dental", "Surgery"]
+    "tags": ["Dental", "Surgery"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Clove Dental Surgical Receipt",
@@ -3585,14 +4135,22 @@
     "CreatedAt": "2025-03-05T13:30:00Z",
     "UpdatedAt": "2025-03-05T13:30:00Z",
     "hospital_name": "Clove Dental Clinic",
-    "subtotal": 4500.0,
-    "discount": 500.0,
-    "total_amount": 4000.0,
+    "subtotal": 4500,
+    "discount": 500,
+    "total_amount": 4000,
     "billing_items": [
-      { "name": "Surgical Extraction Charges", "price": 4000.0 },
-      { "name": "Local Anesthesia & Dressing", "price": 500.0 }
+      {
+        "name": "Surgical Extraction Charges",
+        "price": 4000
+      },
+      {
+        "name": "Local Anesthesia & Dressing",
+        "price": 500
+      }
     ],
-    "tags": ["Dental Bill"]
+    "tags": ["Dental Bill"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Upcoming Orthopedic Consultation",
@@ -3617,7 +4175,9 @@
       }
     ],
     "tags": ["Orthopedics", "Follow-up"],
-    "notes": ["Scheduled checkup for knee osteoarthritis assessment."]
+    "notes": ["Scheduled checkup for knee osteoarthritis assessment."],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Dermatology Allergy Consultation",
@@ -3641,7 +4201,9 @@
         "timing": ["Night", "Before food"]
       }
     ],
-    "tags": ["Dermatology", "Allergy"]
+    "tags": ["Dermatology", "Allergy"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Apollo Pharmacy OTC Purchase",
@@ -3655,11 +4217,16 @@
     "CreatedAt": "2026-09-26T12:15:00Z",
     "UpdatedAt": "2026-09-26T12:15:00Z",
     "pharmacy_name": "Apollo Pharmacy - Park Street",
-    "total_amount": 185.0,
+    "total_amount": 185,
     "billing_items": [
-      { "name": "Blisto 20 Tablets Strip of 10", "price": 185.0 }
+      {
+        "name": "Blisto 20 Tablets Strip of 10",
+        "price": 185
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Thyroid Function Test Profile",
@@ -3693,7 +4260,9 @@
     "tags": ["Thyroid", "Lab Test"],
     "notes": [
       "Subclinical hypothyroidism suspected. Dosage adjustment requested."
-    ]
+    ],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Endocrinology Follow-up Rx",
@@ -3717,7 +4286,9 @@
         "timing": ["Morning", "Empty stomach"]
       }
     ],
-    "tags": ["Endocrinology"]
+    "tags": ["Endocrinology"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "MedPlus Pharmacy Receipt",
@@ -3731,11 +4302,16 @@
     "CreatedAt": "2026-09-19T11:00:00Z",
     "UpdatedAt": "2026-09-19T11:00:00Z",
     "pharmacy_name": "MedPlus Pharmacy",
-    "total_amount": 240.0,
+    "total_amount": 240,
     "billing_items": [
-      { "name": "Thyronorm 50mcg Bottle of 100", "price": 240.0 }
+      {
+        "name": "Thyronorm 50mcg Bottle of 100",
+        "price": 240
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "High-Resolution Chest CT Scan",
@@ -3754,7 +4330,9 @@
     "findings": "Patchy ground-glass opacities noted in right middle lobe with mild mediastinal lymphadenopathy.",
     "impression": "Features suggestive of subacute viral pneumonitis.",
     "procedures": ["HRCT Chest Non-Contrast"],
-    "tags": ["CT Scan", "Pulmonology"]
+    "tags": ["CT Scan", "Pulmonology"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Inpatient Discharge - Acute Bronchitis",
@@ -3789,7 +4367,9 @@
         "timing": ["Rinse mouth after use"]
       }
     ],
-    "tags": ["Discharge Summary", "Pulmonology"]
+    "tags": ["Discharge Summary", "Pulmonology"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Medanta Inpatient Hospital Bill",
@@ -3803,15 +4383,26 @@
     "CreatedAt": "2026-09-13T14:00:00Z",
     "UpdatedAt": "2026-09-13T14:00:00Z",
     "hospital_name": "Medanta - The Medicity",
-    "subtotal": 52000.0,
-    "discount": 3500.0,
-    "total_amount": 48500.0,
+    "subtotal": 52000,
+    "discount": 3500,
+    "total_amount": 48500,
     "billing_items": [
-      { "name": "Private Room Charges (4 Days)", "price": 28000.0 },
-      { "name": "Pharmacy & Nebulization Consumables", "price": 12000.0 },
-      { "name": "Doctor Consultation & Nursing Charges", "price": 12000.0 }
+      {
+        "name": "Private Room Charges (4 Days)",
+        "price": 28000
+      },
+      {
+        "name": "Pharmacy & Nebulization Consumables",
+        "price": 12000
+      },
+      {
+        "name": "Doctor Consultation & Nursing Charges",
+        "price": 12000
+      }
     ],
-    "tags": ["Hospital Bill"]
+    "tags": ["Hospital Bill"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Referral to Pulmonologist",
@@ -3827,7 +4418,9 @@
     "doctor_name": "Dr. Pradeep Kumar",
     "referred_to": "Dr. A. S. Soin (Medanta)",
     "reason_for_referral": "Evaluation of persistent cough with abnormal chest HRCT findings.",
-    "tags": ["Referral"]
+    "tags": ["Referral"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Fastening & PP Blood Sugar Report",
@@ -3858,7 +4451,9 @@
         "status": "High"
       }
     ],
-    "tags": ["Diabetes", "Lab Test"]
+    "tags": ["Diabetes", "Lab Test"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Wellness Forever Chemist Invoice",
@@ -3872,9 +4467,16 @@
     "CreatedAt": "2026-08-21T16:00:00Z",
     "UpdatedAt": "2026-08-21T16:00:00Z",
     "pharmacy_name": "Wellness Forever",
-    "total_amount": 310.0,
-    "billing_items": [{ "name": "Glucometer Test Strips 25s", "price": 310.0 }],
-    "tags": ["Pharmacy"]
+    "total_amount": 310,
+    "billing_items": [
+      {
+        "name": "Glucometer Test Strips 25s",
+        "price": 310
+      }
+    ],
+    "tags": ["Pharmacy"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "USG KUB (Kidney, Ureter, Bladder)",
@@ -3893,7 +4495,9 @@
     "findings": "Right kidney shows a 5.2mm calculus in the upper pole without significant hydronephrosis. Left kidney is normal.",
     "impression": "Right Renal Nephrolithiasis.",
     "procedures": ["Ultrasound KUB"],
-    "tags": ["Ultrasound", "Urology"]
+    "tags": ["Ultrasound", "Urology"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Urology Consultation & Stone Management",
@@ -3924,7 +4528,9 @@
         "timing": ["After food"]
       }
     ],
-    "tags": ["Urology"]
+    "tags": ["Urology"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Apollo Pharmacy Cash Memo",
@@ -3938,12 +4544,20 @@
     "CreatedAt": "2026-07-31T14:20:00Z",
     "UpdatedAt": "2026-07-31T14:20:00Z",
     "pharmacy_name": "Apollo Pharmacy",
-    "total_amount": 425.0,
+    "total_amount": 425,
     "billing_items": [
-      { "name": "Urimax 0.4 Strip of 15", "price": 280.0 },
-      { "name": "Cital Syrup 100ml", "price": 145.0 }
+      {
+        "name": "Urimax 0.4 Strip of 15",
+        "price": 280
+      },
+      {
+        "name": "Cital Syrup 100ml",
+        "price": 145
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "General Health Assessment Report",
@@ -3957,7 +4571,9 @@
     "CreatedAt": "2026-07-05T09:00:00Z",
     "UpdatedAt": "2026-07-05T09:00:00Z",
     "summary": "Annual executive health check summary report including vitals, ECG, and routine blood parameters.",
-    "tags": ["Annual Checkup", "Medical History"]
+    "tags": ["Annual Checkup", "Medical History"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Dental Scaling & Root Planing Bill",
@@ -3971,14 +4587,22 @@
     "CreatedAt": "2026-06-18T16:00:00Z",
     "UpdatedAt": "2026-06-18T16:00:00Z",
     "hospital_name": "Clove Dental Clinic",
-    "subtotal": 2800.0,
-    "discount": 300.0,
-    "total_amount": 2500.0,
+    "subtotal": 2800,
+    "discount": 300,
+    "total_amount": 2500,
     "billing_items": [
-      { "name": "Full Mouth Ultrasonic Scaling", "price": 2500.0 },
-      { "name": "Polishing", "price": 300.0 }
+      {
+        "name": "Full Mouth Ultrasonic Scaling",
+        "price": 2500
+      },
+      {
+        "name": "Polishing",
+        "price": 300
+      }
     ],
-    "tags": ["Dental Bill"]
+    "tags": ["Dental Bill"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "2D Echocardiogram with Doppler",
@@ -3997,7 +4621,9 @@
     "findings": "Normal LV systolic function. LVEF 62%. Normal valvular motion. No regional wall motion abnormality.",
     "impression": "Normal 2D Echocardiogram study.",
     "procedures": ["Transthoracic Echocardiography"],
-    "tags": ["Echo", "Cardiology"]
+    "tags": ["Echo", "Cardiology"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Vitamin D3 & B12 Deficiency Screening",
@@ -4028,7 +4654,9 @@
         "status": "Low"
       }
     ],
-    "tags": ["Vitamins", "Lab Test"]
+    "tags": ["Vitamins", "Lab Test"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Vitamin Supplementation Prescription",
@@ -4059,7 +4687,9 @@
         "timing": ["Morning", "After food"]
       }
     ],
-    "tags": ["General Medicine"]
+    "tags": ["General Medicine"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Apollo Pharmacy Supplement Invoice",
@@ -4073,12 +4703,20 @@
     "CreatedAt": "2026-05-15T11:45:00Z",
     "UpdatedAt": "2026-05-15T11:45:00Z",
     "pharmacy_name": "Apollo Pharmacy",
-    "total_amount": 380.0,
+    "total_amount": 380,
     "billing_items": [
-      { "name": "Uprise D3 60K 4 Capsules", "price": 130.0 },
-      { "name": "Nurokind LC Strip of 15", "price": 250.0 }
+      {
+        "name": "Uprise D3 60K 4 Capsules",
+        "price": 130
+      },
+      {
+        "name": "Nurokind LC Strip of 15",
+        "price": 250
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Star Health Insurance Pre-Auth Consent",
@@ -4092,7 +4730,9 @@
     "CreatedAt": "2026-04-28T09:00:00Z",
     "UpdatedAt": "2026-04-28T09:00:00Z",
     "summary": "Authorization agreement for processing cashless hospital admission under policy SH-882190.",
-    "tags": ["Insurance", "Consent"]
+    "tags": ["Insurance", "Consent"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Inpatient Discharge - Laparoscopic Hernia Repair",
@@ -4120,7 +4760,9 @@
         "timing": ["Morning", "Empty stomach"]
       }
     ],
-    "tags": ["Discharge Summary", "Surgery"]
+    "tags": ["Discharge Summary", "Surgery"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Apollo Hospital Final Cashless Settlement",
@@ -4134,15 +4776,26 @@
     "CreatedAt": "2026-04-11T16:00:00Z",
     "UpdatedAt": "2026-04-11T16:00:00Z",
     "hospital_name": "Apollo Gleneagles Hospital",
-    "subtotal": 78000.0,
-    "discount": 4000.0,
-    "total_amount": 74000.0,
+    "subtotal": 78000,
+    "discount": 4000,
+    "total_amount": 74000,
     "billing_items": [
-      { "name": "OT Charges & Prolene Mesh Consumables", "price": 42000.0 },
-      { "name": "Semi-Private Room Tariff (2 Days)", "price": 18000.0 },
-      { "name": "Surgeon & Anesthetist Fees", "price": 14000.0 }
+      {
+        "name": "OT Charges & Prolene Mesh Consumables",
+        "price": 42000
+      },
+      {
+        "name": "Semi-Private Room Tariff (2 Days)",
+        "price": 18000
+      },
+      {
+        "name": "Surgeon & Anesthetist Fees",
+        "price": 14000
+      }
     ],
-    "tags": ["Hospital Bill"]
+    "tags": ["Hospital Bill"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "ENT Sinus Endoscopy Consultation",
@@ -4167,7 +4820,9 @@
       }
     ],
     "procedures": ["Diagnostic Nasal Endoscopy"],
-    "tags": ["ENT"]
+    "tags": ["ENT"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "MedPlus Pharmacy Cash Voucher",
@@ -4181,11 +4836,16 @@
     "CreatedAt": "2026-03-22T16:45:00Z",
     "UpdatedAt": "2026-03-22T16:45:00Z",
     "pharmacy_name": "MedPlus Pharmacy",
-    "total_amount": 105.0,
+    "total_amount": 105,
     "billing_items": [
-      { "name": "Otrivin Adult Nasal Spray 10ml", "price": 105.0 }
+      {
+        "name": "Otrivin Adult Nasal Spray 10ml",
+        "price": 105
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Complete Liver Function Test (LFT)",
@@ -4224,7 +4884,9 @@
       }
     ],
     "tags": ["Liver", "Lab Test"],
-    "notes": ["Elevated transaminases suggesting mild fatty liver changes."]
+    "notes": ["Elevated transaminases suggesting mild fatty liver changes."],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "HDFC ERGO Health Insurance Policy Schedule",
@@ -4238,7 +4900,9 @@
     "CreatedAt": "2026-02-11T10:00:00Z",
     "UpdatedAt": "2026-02-11T10:00:00Z",
     "summary": "Family Optima Floater Policy endorsement document for annual renewal period 2026-2027.",
-    "tags": ["Insurance"]
+    "tags": ["Insurance"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Cardiology Consultation & ECG Review",
@@ -4262,7 +4926,9 @@
         "timing": ["Morning", "After food"]
       }
     ],
-    "tags": ["Cardiology", "Hypertension"]
+    "tags": ["Cardiology", "Hypertension"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Apollo Pharmacy Quarterly Medicine Bill",
@@ -4276,9 +4942,16 @@
     "CreatedAt": "2026-01-25T13:00:00Z",
     "UpdatedAt": "2026-01-25T13:00:00Z",
     "pharmacy_name": "Apollo Pharmacy",
-    "total_amount": 540.0,
-    "billing_items": [{ "name": "Telma 40 Strip of 30 x 3", "price": 540.0 }],
-    "tags": ["Pharmacy"]
+    "total_amount": 540,
+    "billing_items": [
+      {
+        "name": "Telma 40 Strip of 30 x 3",
+        "price": 540
+      }
+    ],
+    "tags": ["Pharmacy"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Ultrasound Whole Abdomen Scan",
@@ -4297,7 +4970,9 @@
     "findings": "Grade I Fatty Liver. Gallbladder, spleen, pancreas, and urinary bladder appear unremarkable.",
     "impression": "Grade I Hepatic Steatosis.",
     "procedures": ["USG Abdomen & Pelvis"],
-    "tags": ["Ultrasound", "Gastroenterology"]
+    "tags": ["Ultrasound", "Gastroenterology"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Referral to Gastroenterologist",
@@ -4313,7 +4988,9 @@
     "doctor_name": "Dr. Pradeep Kumar",
     "referred_to": "Dr. Randhir Sud (Medanta)",
     "reason_for_referral": "Evaluation of Grade I fatty liver with elevated liver enzymes.",
-    "tags": ["Referral"]
+    "tags": ["Referral"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "General Ophthalmic Prescription",
@@ -4337,7 +5014,9 @@
         "timing": ["Morning", "Afternoon", "Night"]
       }
     ],
-    "tags": ["Ophthalmology"]
+    "tags": ["Ophthalmology"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Wellness Forever Chemist Receipt",
@@ -4351,11 +5030,16 @@
     "CreatedAt": "2025-11-20T15:45:00Z",
     "UpdatedAt": "2025-11-20T15:45:00Z",
     "pharmacy_name": "Wellness Forever",
-    "total_amount": 490.0,
+    "total_amount": 490,
     "billing_items": [
-      { "name": "Systane Complete Eye Drops 10ml", "price": 490.0 }
+      {
+        "name": "Systane Complete Eye Drops 10ml",
+        "price": 490
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Serum Uric Acid Assessment",
@@ -4380,7 +5064,11 @@
       }
     ],
     "tags": ["Gout", "Lab Test"],
-    "notes": ["Hyperuricemia observed. Correlate with clinical joint symptoms."]
+    "notes": [
+      "Hyperuricemia observed. Correlate with clinical joint symptoms."
+    ],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Rheumatology Anti-Gout Prescription",
@@ -4404,7 +5092,9 @@
         "timing": ["Morning", "After food"]
       }
     ],
-    "tags": ["Rheumatology"]
+    "tags": ["Rheumatology"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "X-Ray Both Knee Joints (Standing)",
@@ -4423,7 +5113,9 @@
     "findings": "Mild narrowing of medial joint space in both knees. Subchondral sclerosis present.",
     "impression": "Bilateral Primary Osteoarthritis Knee (Grade II).",
     "procedures": ["X-Ray Both Knees AP/Lat Weight Bearing"],
-    "tags": ["X-Ray", "Orthopedics"]
+    "tags": ["X-Ray", "Orthopedics"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Inpatient Discharge - Acute Gastroenteritis",
@@ -4451,7 +5143,9 @@
         "timing": ["Morning", "Night", "After food"]
       }
     ],
-    "tags": ["Discharge Summary", "Gastroenterology"]
+    "tags": ["Discharge Summary", "Gastroenterology"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Max Hospital Emergency Bill",
@@ -4465,15 +5159,26 @@
     "CreatedAt": "2025-09-23T14:30:00Z",
     "UpdatedAt": "2025-09-23T14:30:00Z",
     "hospital_name": "Max Super Speciality Hospital Saket",
-    "subtotal": 29000.0,
-    "discount": 1500.0,
-    "total_amount": 27500.0,
+    "subtotal": 29000,
+    "discount": 1500,
+    "total_amount": 27500,
     "billing_items": [
-      { "name": "Emergency Room Bed Charges (2 Days)", "price": 14000.0 },
-      { "name": "IV Fluids & Injectables", "price": 8500.0 },
-      { "name": "Consultation Charges", "price": 5000.0 }
+      {
+        "name": "Emergency Room Bed Charges (2 Days)",
+        "price": 14000
+      },
+      {
+        "name": "IV Fluids & Injectables",
+        "price": 8500
+      },
+      {
+        "name": "Consultation Charges",
+        "price": 5000
+      }
     ],
-    "tags": ["Hospital Bill"]
+    "tags": ["Hospital Bill"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Stool Routine & Culture Analysis",
@@ -4504,7 +5209,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["Lab Test"]
+    "tags": ["Lab Test"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "MedPlus Pharmacy Purchase Memo",
@@ -4518,9 +5225,16 @@
     "CreatedAt": "2025-09-24T15:00:00Z",
     "UpdatedAt": "2025-09-24T15:00:00Z",
     "pharmacy_name": "MedPlus Pharmacy",
-    "total_amount": 165.0,
-    "billing_items": [{ "name": "Oflomac TZ Strip of 10", "price": 165.0 }],
-    "tags": ["Pharmacy"]
+    "total_amount": 165,
+    "billing_items": [
+      {
+        "name": "Oflomac TZ Strip of 10",
+        "price": 165
+      }
+    ],
+    "tags": ["Pharmacy"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Blood Grouping & Rh Factor Certificate",
@@ -4534,7 +5248,9 @@
     "CreatedAt": "2025-08-15T10:00:00Z",
     "UpdatedAt": "2025-08-15T10:00:00Z",
     "summary": "Official laboratory verification certificate confirming blood group O Positive.",
-    "tags": ["Medical Record", "Blood Group"]
+    "tags": ["Medical Record", "Blood Group"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Screening Mammography Report",
@@ -4553,7 +5269,9 @@
     "findings": "Symmetrical fibroglandular parenchyma. No focal mass, pathological microcalcifications, or architectural distortion.",
     "impression": "BI-RADS Category 1 (Negative).",
     "procedures": ["Bilateral Digital Mammography"],
-    "tags": ["Mammography", "Oncology"]
+    "tags": ["Mammography", "Oncology"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Hypertension Consultation Rx",
@@ -4577,7 +5295,9 @@
         "timing": ["Morning", "After food"]
       }
     ],
-    "tags": ["Cardiology"]
+    "tags": ["Cardiology"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Apollo Pharmacy Cash Memo",
@@ -4591,9 +5311,16 @@
     "CreatedAt": "2025-06-01T11:15:00Z",
     "UpdatedAt": "2025-06-01T11:15:00Z",
     "pharmacy_name": "Apollo Pharmacy",
-    "total_amount": 110.0,
-    "billing_items": [{ "name": "Amlokind 5 Strip of 30", "price": 110.0 }],
-    "tags": ["Pharmacy"]
+    "total_amount": 110,
+    "billing_items": [
+      {
+        "name": "Amlokind 5 Strip of 30",
+        "price": 110
+      }
+    ],
+    "tags": ["Pharmacy"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Prostate Specific Antigen (PSA) Test",
@@ -4617,7 +5344,9 @@
         "status": "Normal"
       }
     ],
-    "tags": ["Urology", "Lab Test"]
+    "tags": ["Urology", "Lab Test"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Inpatient Discharge - Endoscopic Sinus Surgery",
@@ -4645,7 +5374,9 @@
         "timing": ["Morning", "Night"]
       }
     ],
-    "tags": ["Discharge Summary", "ENT"]
+    "tags": ["Discharge Summary", "ENT"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Fortis Hospital Surgical Bill",
@@ -4659,15 +5390,26 @@
     "CreatedAt": "2025-03-11T13:00:00Z",
     "UpdatedAt": "2025-03-11T13:00:00Z",
     "hospital_name": "Fortis Hospital Anandapur",
-    "subtotal": 65000.0,
-    "discount": 3000.0,
-    "total_amount": 62000.0,
+    "subtotal": 65000,
+    "discount": 3000,
+    "total_amount": 62000,
     "billing_items": [
-      { "name": "FESS Surgical Charges", "price": 38000.0 },
-      { "name": "Private Room Tariff (2 Days)", "price": 14000.0 },
-      { "name": "Anesthesia & Nursing", "price": 10000.0 }
+      {
+        "name": "FESS Surgical Charges",
+        "price": 38000
+      },
+      {
+        "name": "Private Room Tariff (2 Days)",
+        "price": 14000
+      },
+      {
+        "name": "Anesthesia & Nursing",
+        "price": 10000
+      }
     ],
-    "tags": ["Hospital Bill"]
+    "tags": ["Hospital Bill"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "MedPlus Pharmacy Receipt",
@@ -4681,11 +5423,16 @@
     "CreatedAt": "2025-03-12T14:30:00Z",
     "UpdatedAt": "2025-03-12T14:30:00Z",
     "pharmacy_name": "MedPlus Pharmacy",
-    "total_amount": 380.0,
+    "total_amount": 380,
     "billing_items": [
-      { "name": "Flomist Nasal Spray 100 metered doses", "price": 380.0 }
+      {
+        "name": "Flomist Nasal Spray 100 metered doses",
+        "price": 380
+      }
     ],
-    "tags": ["Pharmacy"]
+    "tags": ["Pharmacy"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Baseline Cardiac Fitness Certificate",
@@ -4699,7 +5446,9 @@
     "CreatedAt": "2025-01-10T09:30:00Z",
     "UpdatedAt": "2025-01-10T09:30:00Z",
     "summary": "Medical fitness evaluation clearance certificate for marathon participation.",
-    "tags": ["Fitness Clearance", "Other"]
+    "tags": ["Fitness Clearance", "Other"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Prescription - Fever and Upper Respiratory Infection",
@@ -4734,7 +5483,9 @@
     "notes": [
       "Drink plenty of fluids",
       "Review if fever persists beyond 3 days"
-    ]
+    ],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Complete Blood Count and Lipid Profile",
@@ -4773,7 +5524,9 @@
       }
     ],
     "tags": ["cbc", "lipid-profile", "routine-checkup"],
-    "notes": ["Fasting sample used for lipid profile"]
+    "notes": ["Fasting sample used for lipid profile"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Prescription Receipt - Apollo Pharmacy",
@@ -4803,7 +5556,9 @@
       }
     ],
     "tags": ["pharmacy", "medicines"],
-    "notes": ["Digital payment"]
+    "notes": ["Digital payment"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Chest X-Ray Report",
@@ -4823,7 +5578,9 @@
     "impression": "No acute cardiopulmonary abnormality.",
     "procedures": ["Chest radiograph PA view"],
     "tags": ["x-ray", "chest", "radiology"],
-    "notes": ["Clinical correlation recommended"]
+    "notes": ["Clinical correlation recommended"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Prescription - Gastritis",
@@ -4855,7 +5612,9 @@
       }
     ],
     "tags": ["gastritis", "stomach"],
-    "notes": ["Avoid spicy food", "Avoid late-night meals"]
+    "notes": ["Avoid spicy food", "Avoid late-night meals"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Liver Function and Kidney Function Tests",
@@ -4894,7 +5653,9 @@
       }
     ],
     "tags": ["lft", "kft", "kidney", "liver"],
-    "notes": ["Routine monitoring"]
+    "notes": ["Routine monitoring"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Prescription Receipt - MedPlus",
@@ -4924,7 +5685,9 @@
       }
     ],
     "tags": ["pharmacy", "diabetes-medication"],
-    "notes": ["Monthly medicine purchase"]
+    "notes": ["Monthly medicine purchase"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Prescription - Seasonal Allergy",
@@ -4956,7 +5719,9 @@
       }
     ],
     "tags": ["allergy", "sneezing"],
-    "notes": ["Avoid known allergens"]
+    "notes": ["Avoid known allergens"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Thyroid Profile",
@@ -4988,7 +5753,9 @@
       }
     ],
     "tags": ["thyroid", "tsh", "hormone"],
-    "notes": ["Follow-up consultation recommended"]
+    "notes": ["Follow-up consultation recommended"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Prescription Receipt - Wellness Forever",
@@ -5018,7 +5785,9 @@
       }
     ],
     "tags": ["pharmacy", "antibiotic"],
-    "notes": ["Prescription verified"]
+    "notes": ["Prescription verified"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Ultrasound Abdomen Report",
@@ -5038,7 +5807,9 @@
     "impression": "No significant sonographic abnormality detected.",
     "procedures": ["Ultrasound whole abdomen"],
     "tags": ["ultrasound", "abdomen"],
-    "notes": ["Fasting examination"]
+    "notes": ["Fasting examination"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Prescription - Hypertension Follow-up",
@@ -5070,7 +5841,9 @@
       }
     ],
     "tags": ["hypertension", "blood-pressure"],
-    "notes": ["Monitor blood pressure at home", "Review after 4 weeks"]
+    "notes": ["Monitor blood pressure at home", "Review after 4 weeks"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Medical Bill - Emergency Consultation",
@@ -5102,7 +5875,9 @@
       }
     ],
     "tags": ["hospital", "emergency", "consultation"],
-    "notes": ["Paid by debit card"]
+    "notes": ["Paid by debit card"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Prescription Receipt - Apollo Pharmacy",
@@ -5132,7 +5907,9 @@
       }
     ],
     "tags": ["pharmacy", "digestive-health"],
-    "notes": ["Two-week supply"]
+    "notes": ["Two-week supply"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Diabetes Monitoring Panel",
@@ -5171,7 +5948,9 @@
       }
     ],
     "tags": ["diabetes", "hba1c", "glucose"],
-    "notes": ["Discuss results with treating physician"]
+    "notes": ["Discuss results with treating physician"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Prescription - Migraine",
@@ -5203,7 +5982,9 @@
       }
     ],
     "tags": ["migraine", "headache"],
-    "notes": ["Maintain headache diary"]
+    "notes": ["Maintain headache diary"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Prescription Receipt - MedPlus",
@@ -5233,7 +6014,9 @@
       }
     ],
     "tags": ["pharmacy", "cardiac-medication"],
-    "notes": ["Monthly refill"]
+    "notes": ["Monthly refill"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Knee MRI Report",
@@ -5253,7 +6036,9 @@
     "impression": "Mild degenerative changes with small joint effusion.",
     "procedures": ["MRI right knee without contrast"],
     "tags": ["mri", "knee", "orthopaedics"],
-    "notes": ["Orthopaedic consultation advised"]
+    "notes": ["Orthopaedic consultation advised"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Prescription - Vitamin Deficiency",
@@ -5285,7 +6070,9 @@
       }
     ],
     "tags": ["vitamin-d", "b12", "deficiency"],
-    "notes": ["Repeat vitamin D level after treatment"]
+    "notes": ["Repeat vitamin D level after treatment"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Complete Health Checkup",
@@ -5324,7 +6111,9 @@
       }
     ],
     "tags": ["health-checkup", "routine"],
-    "notes": ["Annual preventive screening"]
+    "notes": ["Annual preventive screening"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Prescription Receipt - Wellness Forever",
@@ -5354,7 +6143,9 @@
       }
     ],
     "tags": ["pharmacy", "supplements"],
-    "notes": ["Receipt retained for reimbursement"]
+    "notes": ["Receipt retained for reimbursement"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Discharge Summary - Pneumonia",
@@ -5377,7 +6168,9 @@
     "notes": [
       "Complete prescribed antibiotic course",
       "Return if breathing difficulty worsens"
-    ]
+    ],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Prescription - Back Pain",
@@ -5409,7 +6202,9 @@
       }
     ],
     "tags": ["back-pain", "musculoskeletal"],
-    "notes": ["Avoid heavy lifting", "Physiotherapy if symptoms persist"]
+    "notes": ["Avoid heavy lifting", "Physiotherapy if symptoms persist"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Lipid Profile Follow-up",
@@ -5448,7 +6243,9 @@
       }
     ],
     "tags": ["lipid", "cholesterol", "triglycerides"],
-    "notes": ["Continue dietary modifications"]
+    "notes": ["Continue dietary modifications"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Prescription Receipt - Apollo Pharmacy",
@@ -5478,7 +6275,9 @@
       }
     ],
     "tags": ["pharmacy", "cold"],
-    "notes": ["Over-the-counter items included"]
+    "notes": ["Over-the-counter items included"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Prescription - Type 2 Diabetes",
@@ -5510,7 +6309,9 @@
       }
     ],
     "tags": ["diabetes", "metformin"],
-    "notes": ["Monitor fasting glucose", "Dietary control advised"]
+    "notes": ["Monitor fasting glucose", "Dietary control advised"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Prescription Receipt - MedPlus",
@@ -5540,7 +6341,9 @@
       }
     ],
     "tags": ["pharmacy", "blood-pressure"],
-    "notes": ["Three-month refill"]
+    "notes": ["Three-month refill"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "CT Scan Head Report",
@@ -5560,7 +6363,9 @@
     "impression": "No acute intracranial abnormality.",
     "procedures": ["Non-contrast CT head"],
     "tags": ["ct", "head", "neurology"],
-    "notes": ["Correlate with clinical findings"]
+    "notes": ["Correlate with clinical findings"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Medical Bill - Diagnostic Services",
@@ -5592,7 +6397,9 @@
       }
     ],
     "tags": ["medical-bill", "diagnostics"],
-    "notes": ["Insurance copy requested"]
+    "notes": ["Insurance copy requested"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Prescription - Sinusitis",
@@ -5624,7 +6431,9 @@
       }
     ],
     "tags": ["sinusitis", "infection"],
-    "notes": ["Steam inhalation advised"]
+    "notes": ["Steam inhalation advised"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Annual Health Screening",
@@ -5663,7 +6472,9 @@
       }
     ],
     "tags": ["annual-checkup", "vitamins"],
-    "notes": ["Continue balanced diet"]
+    "notes": ["Continue balanced diet"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Prescription Receipt - Wellness Forever",
@@ -5693,7 +6504,9 @@
       }
     ],
     "tags": ["pharmacy", "allergy"],
-    "notes": ["Refill receipt"]
+    "notes": ["Refill receipt"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Discharge Summary - Gallbladder Surgery",
@@ -5713,7 +6526,9 @@
     "hospital_name": "Fortis Hospital Bannerghatta Road",
     "procedures": ["Laparoscopic cholecystectomy", "Abdominal ultrasound"],
     "tags": ["surgery", "gallbladder", "discharge"],
-    "notes": ["Keep surgical wound clean", "Avoid heavy lifting for two weeks"]
+    "notes": ["Keep surgical wound clean", "Avoid heavy lifting for two weeks"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Prescription - Joint Pain",
@@ -5745,7 +6560,9 @@
       }
     ],
     "tags": ["joint-pain", "orthopaedic"],
-    "notes": ["Gentle exercise recommended"]
+    "notes": ["Gentle exercise recommended"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Prescription Receipt - Apollo Pharmacy",
@@ -5775,7 +6592,9 @@
       }
     ],
     "tags": ["pharmacy", "digestive"],
-    "notes": ["Receipt stored for records"]
+    "notes": ["Receipt stored for records"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Referral Letter - Cardiology",
@@ -5792,7 +6611,9 @@
     "referred_to": "Department of Cardiology, Medanta The Medicity",
     "reason_for_referral": "Intermittent chest discomfort requiring specialist evaluation.",
     "tags": ["referral", "cardiology"],
-    "notes": ["Carry previous ECG and blood reports"]
+    "notes": ["Carry previous ECG and blood reports"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Prescription - Allergic Rhinitis",
@@ -5824,7 +6645,9 @@
       }
     ],
     "tags": ["allergic-rhinitis", "nasal"],
-    "notes": ["Use nasal spray consistently"]
+    "notes": ["Use nasal spray consistently"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Renal Function Test",
@@ -5863,7 +6686,9 @@
       }
     ],
     "tags": ["kidney", "renal-function"],
-    "notes": ["Adequate hydration advised"]
+    "notes": ["Adequate hydration advised"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Insurance Health Claim Document",
@@ -5878,7 +6703,9 @@
     "UpdatedAt": "2024-12-02T16:45:39+05:30",
     "summary": "Health insurance claim document for hospitalization and diagnostic expenses. Policy details and reimbursement records are attached.",
     "tags": ["insurance", "claim", "reimbursement"],
-    "notes": ["Keep original bills with claim documents"]
+    "notes": ["Keep original bills with claim documents"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Prescription Receipt - MedPlus",
@@ -5908,7 +6735,9 @@
       }
     ],
     "tags": ["pharmacy", "antibiotic"],
-    "notes": ["Five-day prescription"]
+    "notes": ["Five-day prescription"],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Medical History Record",
@@ -5923,7 +6752,9 @@
     "UpdatedAt": "2024-08-09T11:34:12+05:30",
     "summary": "Historical medical record containing previous outpatient consultations, seasonal allergy history, vaccination information, and routine laboratory results.",
     "tags": ["medical-history", "vaccination", "allergy"],
-    "notes": ["Record compiled from previous clinic documents"]
+    "notes": ["Record compiled from previous clinic documents"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Prescription - Acid Reflux",
@@ -5955,7 +6786,9 @@
       }
     ],
     "tags": ["acid-reflux", "gastric"],
-    "notes": ["Avoid caffeine and late meals"]
+    "notes": ["Avoid caffeine and late meals"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Consent Form - Procedure",
@@ -5970,7 +6803,9 @@
     "UpdatedAt": "2024-03-05T15:20:47+05:30",
     "summary": "Signed consent document for a planned diagnostic procedure, including procedure details, common risks, alternatives, and patient acknowledgement.",
     "tags": ["consent", "procedure"],
-    "notes": ["Signed by patient and attending physician"]
+    "notes": ["Signed by patient and attending physician"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Prescription Receipt - Wellness Forever",
@@ -6000,7 +6835,9 @@
       }
     ],
     "tags": ["pharmacy", "diabetes", "monitoring"],
-    "notes": ["Monthly diabetes supplies"]
+    "notes": ["Monthly diabetes supplies"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Discharge Summary - Dengue Fever",
@@ -6026,7 +6863,9 @@
     "notes": [
       "Maintain adequate oral hydration",
       "Return for bleeding or persistent fever"
-    ]
+    ],
+    "Category": "Others",
+    "Allergies": ""
   },
   {
     "title": "Prescription - Skin Infection",
@@ -6058,7 +6897,9 @@
       }
     ],
     "tags": ["skin", "infection", "antibiotic"],
-    "notes": ["Keep affected area clean and dry"]
+    "notes": ["Keep affected area clean and dry"],
+    "Category": "Visits",
+    "Allergies": ""
   },
   {
     "title": "Other Medical Document",
@@ -6073,7 +6914,9 @@
     "UpdatedAt": "2023-05-27T16:37:44+05:30",
     "summary": "Miscellaneous medical document containing vaccination notes and appointment instructions from a previous clinic visit.",
     "tags": ["other", "vaccination"],
-    "notes": ["Original document retained for reference"]
+    "notes": ["Original document retained for reference"],
+    "Category": "Tests",
+    "Allergies": ""
   },
   {
     "title": "Prescription Receipt - Apollo Pharmacy",
@@ -6103,7 +6946,9 @@
       }
     ],
     "tags": ["pharmacy", "antibiotic", "prescription"],
-    "notes": ["Paper prescription presented at pharmacy"]
+    "notes": ["Paper prescription presented at pharmacy"],
+    "Category": "Bills",
+    "Allergies": ""
   },
   {
     "title": "Referral Letter - Gastroenterology",
@@ -6120,7 +6965,9 @@
     "referred_to": "Department of Gastroenterology, Apollo Hospitals",
     "reason_for_referral": "Persistent abdominal discomfort and recurrent acidity requiring specialist assessment.",
     "tags": ["referral", "gastroenterology"],
-    "notes": ["Bring previous ultrasound and laboratory reports"]
+    "notes": ["Bring previous ultrasound and laboratory reports"],
+    "Category": "Hospital",
+    "Allergies": ""
   },
   {
     "title": "Follow-up Prescription - Hypertension",
@@ -6152,6 +6999,8 @@
       }
     ],
     "tags": ["hypertension", "follow-up", "blood-pressure"],
-    "notes": ["Maintain home blood pressure log", "Follow up in one month"]
+    "notes": ["Maintain home blood pressure log", "Follow up in one month"],
+    "Category": "Others",
+    "Allergies": ""
   }
 ]

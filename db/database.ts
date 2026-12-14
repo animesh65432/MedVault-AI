@@ -29,7 +29,21 @@ export async function migrateDbIfNeeded(db: SQLiteDatabase) {
             CREATE TABLE IF NOT EXISTS Documents (
                 Id INTEGER PRIMARY KEY AUTOINCREMENT,
                 title TEXT NOT NULL,
-                type TEXT NOT NULL,
+                type TEXT NOT NULL CHECK(
+                    type IN (
+                      "Prescription",
+                      "Prescription Receipt",
+                      "Lab Report",
+                      "Radiology Report",
+                      "Medical Bill",
+                      "Discharge Summary",
+                      "Referral Letter",
+                      "Insurance Document",
+                      "Consent Form",
+                      "Medical History Record",
+                      "Other"
+                    )
+                ),
                 IsPdf BOOLEAN NOT NULL DEFAULT 0,
                 risk_level TEXT CHECK(risk_level IN ("Normal","High")) DEFAULT "Normal",
                 Category TEXT NOT NULL CHECK (
@@ -37,8 +51,7 @@ export async function migrateDbIfNeeded(db: SQLiteDatabase) {
                       'Visits',
                       'Tests',
                       'Bills',
-                      'Hospital',
-                      'Others'
+                      'Hospitals'
                     )
                 ),
                 Allergies TEXT,                

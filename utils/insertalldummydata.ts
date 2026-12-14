@@ -5,7 +5,9 @@ import { SQLiteDatabase } from "expo-sqlite"
 type DummyRow = {
     title: string
     type: string
-    IsPdf: boolean
+    IsPdf: boolean;
+    Category: string,
+    Allergies: string,
     risk_level?: string
     patient_name?: string
     date: string
@@ -28,6 +30,8 @@ export async function seedDummyData(db: SQLiteDatabase) {
                 IsPdf,
                 SourceFilePath,
                 Hash,
+                Allergies,
+                Category,
                 CreatedAt,
                 UpdatedAt,
                 ...rest
@@ -37,6 +41,8 @@ export async function seedDummyData(db: SQLiteDatabase) {
                 title,
                 type,
                 document_metadata: rest,
+                Allergies,
+                Category
             }
 
             await create_document(db, doc as any, SourceFilePath, Hash, IsPdf)

@@ -10,11 +10,19 @@ export type TypeOfDocumenet =
     | "Consent Form"
     | "Medical History Record"
     | "Other";
+
 export type CateGoryType = 'Visits'
     | 'Tests'
     | 'Bills'
     | 'Hospital'
-    | 'Others'
+
+export type TypeCount = {
+    month: string;
+    category: CateGoryType;
+    type: TypeOfDocumenet;
+    count: number;
+    id: number | null
+};
 
 export type ActionType = "NONE" | "ADD_DOCUMENT" | "CREATE_RECORD" | "CREATE_REMINDER" | "CREATE_MEDICINE"
 

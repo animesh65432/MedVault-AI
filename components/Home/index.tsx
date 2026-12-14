@@ -17,7 +17,7 @@ const HomeLayOut = () => {
         } catch (error) {
             console.error("Failed to fetch counts:", error);
         }
-    }
+    };
 
     useFocusEffect(
         useCallback(() => {

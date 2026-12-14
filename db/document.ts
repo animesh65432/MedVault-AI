@@ -1,4 +1,4 @@
-import { BillingItem, DocumentRow, DocumentType, LabTest, Medicine, Reminder, SearchSuggestion, UploadedDocument } from "@/types";
+import { BillingItem, DocumentRow, DocumentType, LabTest, Medicine, Reminder, SearchSuggestion, TypeCount, UploadedDocument } from "@/types";
 import { SOURCES, WITHOUT_RECORDS_SOURCES } from "@/utils/constants";
 import { toLocalDateString } from "@/utils/toLocalDateString";
 import { SQLiteDatabase } from "expo-sqlite";
@@ -78,9 +78,9 @@ export const create_document = async (
         switch (doc.type) {
             case "Prescription": {
                 const r = await db.runAsync(
-                    `INSERT INTO Documents (title, type, patient_name, doctor_name, clinic_name, date, SourceFilePath, Hash, IsPdf, Allergies, Category)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-                    [doc.title, doc.type, meta.patient_name, meta.doctor_name, meta.clinic_name, meta.date, SourceFilePath, Hash, IsPdf, doc.Allergies, doc.Category]
+                    `INSERT INTO Documents (title, type, patient_name, doctor_name, clinic_name, date, SourceFilePath, Hash, IsPdf, Allergies, Category,Allergies)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?,?)`,
+                    [doc.title, doc.type, meta.patient_name, meta.doctor_name, meta.clinic_name, meta.date, SourceFilePath, Hash, IsPdf, doc.Allergies, doc.Category, doc.Allergies]
                 );
                 documentId = r.lastInsertRowId;
                 for (const med of meta.medicines ?? []) await insertMedicine(db, documentId, med);
@@ -90,9 +90,9 @@ export const create_document = async (
 
             case "Prescription Receipt": {
                 const r = await db.runAsync(
-                    `INSERT INTO Documents (title, type, patient_name, pharmacy_name, total_amount, date, SourceFilePath, Hash, IsPdf)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-                    [doc.title, doc.type, meta.patient_name, meta.pharmacy_name, meta.total_amount, meta.date, SourceFilePath, Hash, IsPdf]
+                    `INSERT INTO Documents (title, type, patient_name, pharmacy_name, total_amount, date, SourceFilePath, Hash, IsPdf,Category,Allergies)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?,?,?)`,
+                    [doc.title, doc.type, meta.patient_name, meta.pharmacy_name, meta.total_amount, meta.date, SourceFilePath, Hash, IsPdf, doc.Category, doc.Allergies]
                 );
                 documentId = r.lastInsertRowId;
                 for (const med of meta.medicines ?? []) await insertMedicine(db, documentId, med);
@@ -103,9 +103,9 @@ export const create_document = async (
 
             case "Lab Report": {
                 const r = await db.runAsync(
-                    `INSERT INTO Documents (title, type, patient_name, lab_name, referred_by, date, SourceFilePath, Hash, IsPdf)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-                    [doc.title, doc.type, meta.patient_name, meta.lab_name, meta.referred_by, meta.date, SourceFilePath, Hash, IsPdf]
+                    `INSERT INTO Documents (title, type, patient_name, lab_name, referred_by, date, SourceFilePath, Hash, IsPdf,Category,Allergies)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?,?,?)`,
+                    [doc.title, doc.type, meta.patient_name, meta.lab_name, meta.referred_by, meta.date, SourceFilePath, Hash, IsPdf, doc.Category, doc.Allergies]
                 );
                 documentId = r.lastInsertRowId;
                 await insertLabTests(db, documentId, meta.tests ?? []);
@@ -115,10 +115,10 @@ export const create_document = async (
 
             case "Radiology Report": {
                 const r = await db.runAsync(
-                    `INSERT INTO Documents (title, type, patient_name, referred_by, center_name, date, modality, body_part, findings, impression, SourceFilePath, Hash, IsPdf)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                    `INSERT INTO Documents (title, type, patient_name, referred_by, center_name, date, modality, body_part, findings, impression, SourceFilePath, Hash, IsPdf,Category,Allergies)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?,?)`,
                     [doc.title, doc.type, meta.patient_name, meta.referred_by, meta.center_name, meta.date,
-                    meta.modality, meta.body_part, meta.findings, meta.impression, SourceFilePath, Hash, IsPdf]
+                    meta.modality, meta.body_part, meta.findings, meta.impression, SourceFilePath, Hash, IsPdf, doc.Category, doc.Allergies]
                 );
                 documentId = r.lastInsertRowId;
                 await insertTagsAndNotes(db, documentId, meta.tags, meta.important_notes);
@@ -127,9 +127,9 @@ export const create_document = async (
 
             case "Medical Bill": {
                 const r = await db.runAsync(
-                    `INSERT INTO Documents (title, type, patient_name, hospital_name, subtotal, discount, total_amount, date, SourceFilePath, Hash, IsPdf)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-                    [doc.title, doc.type, meta.patient_name, meta.hospital_name, meta.subtotal, meta.discount, meta.total_amount, meta.date, SourceFilePath, Hash, IsPdf]
+                    `INSERT INTO Documents (title, type, patient_name, hospital_name, subtotal, discount, total_amount, date, SourceFilePath, Hash, IsPdf,Category,Allergies)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?,?)`,
+                    [doc.title, doc.type, meta.patient_name, meta.hospital_name, meta.subtotal, meta.discount, meta.total_amount, meta.date, SourceFilePath, Hash, IsPdf, doc.Category, doc.Allergies]
                 );
                 documentId = r.lastInsertRowId;
                 await insertBillingItems(db, documentId, meta.billing_items ?? []);
@@ -139,9 +139,9 @@ export const create_document = async (
 
             case "Discharge Summary": {
                 const r = await db.runAsync(
-                    `INSERT INTO Documents (title, type, patient_name, hospital_name, admission_date, discharge_date, diagnosis, follow_up, date, SourceFilePath, Hash, IsPdf)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-                    [doc.title, doc.type, meta.patient_name, meta.hospital_name, meta.admission_date, meta.discharge_date, meta.diagnosis, meta.follow_up, meta.date, SourceFilePath, Hash, IsPdf]
+                    `INSERT INTO Documents (title, type, patient_name, hospital_name, admission_date, discharge_date, diagnosis, follow_up, date, SourceFilePath, Hash, IsPdf,Category,Allergies)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?,?)`,
+                    [doc.title, doc.type, meta.patient_name, meta.hospital_name, meta.admission_date, meta.discharge_date, meta.diagnosis, meta.follow_up, meta.date, SourceFilePath, Hash, IsPdf, doc.Category, doc.Allergies]
                 );
                 documentId = r.lastInsertRowId;
                 for (const proc of meta.procedures ?? []) {
@@ -170,9 +170,9 @@ export const create_document = async (
 
             default: {
                 const r = await db.runAsync(
-                    `INSERT INTO Documents (title, type, patient_name, summary, date, SourceFilePath, Hash, IsPdf)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-                    [doc.title, doc.type, meta.patient_name, meta.summary, meta.date, SourceFilePath, Hash, IsPdf]
+                    `INSERT INTO Documents (title, type, patient_name, summary, date, SourceFilePath, Hash, IsPdf,Category,Allergies)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?,?,?)`,
+                    [doc.title, doc.type, meta.patient_name, meta.summary, meta.date, SourceFilePath, Hash, IsPdf, doc.Category, doc.Allergies]
                 );
                 documentId = r.lastInsertRowId;
                 for (const med of meta.medicines ?? []) await insertMedicine(db, documentId, med);
@@ -759,6 +759,10 @@ export const GetDocumentsIdsByRecordId = async (db: SQLiteDatabase, recordId: nu
     return rows.map(row => row.DocumentId);
 }
 
+const toDateString = (d: Date) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+
 export const GetAllDocumentsByDocumentIds = async (db: SQLiteDatabase, documentIds: number[]): Promise<DocumentRow[]> => {
     if (documentIds.length === 0) return [];
 
@@ -774,3 +778,27 @@ export const GetAllDocumentsByDocumentIds = async (db: SQLiteDatabase, documentI
         return []
     }
 }
+
+export const GetAllTimeLines = async (db: SQLiteDatabase, startDate: Date, endDate: Date) => {
+    const dayAfterEnd = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate() + 1);
+    const rows = await db.getAllAsync<TypeCount>(
+        `SELECT substr(date, 1, 7) AS month, Category AS category, type,
+            COUNT(*) AS count,
+            CASE WHEN COUNT(*) = 1 THEN MIN(Id) END AS id
+            FROM Documents
+            WHERE date >= ? AND date < ?
+            GROUP BY month, category, type`,
+        [toDateString(startDate), toDateString(dayAfterEnd)]
+    );
+
+    const months: { month: string; items: TypeCount[] }[] = [];
+    let current = new Date(startDate.getFullYear(), startDate.getMonth(), 1);
+
+    while (current <= endDate) {
+        const month = toDateString(current).slice(0, 7);
+        months.push({ month, items: rows.filter(r => r.month === month) });
+        current = new Date(current.getFullYear(), current.getMonth() + 1, 1);
+    }
+
+    return months;
+};
