@@ -130,3 +130,71 @@ export const LanguageOptions = [
     "ଓଡ଼ିଆ",
 ];
 
+export const TYPE_COLORS = {
+    'Prescription': '#3B82F6',
+    'Prescription Receipt': '#06B6D4',
+    'Lab Report': '#10B981',
+    'Radiology Report': '#84CC16',
+    'Medical Bill': '#F59E0B',
+    'Discharge Summary': '#EF4444',
+    'Referral Letter': '#8B5CF6',
+    'Insurance Document': '#EC4899',
+    'Consent Form': '#F97316',
+    'Medical History Record': '#14B8A6',
+    'Other': '#6B7280',
+} as const;
+
+
+export const CateGories = [
+    'Visits',
+    'Tests',
+    'Bills',
+    'Hospitals'
+]
+
+export const ShowAllTypesCateGories = [
+    {
+        title: 'Prescription',
+        color: '#3B82F6'
+    },
+    {
+        title: 'Prescription Receipt',
+        color: '#06B6D4'
+    },
+    {
+        title: 'Lab Report',
+        color: '#10B981'
+    },
+    {
+        title: 'Radiology Report',
+        color: '#84CC16'
+    },
+    {
+        title: 'Medical Bill',
+        color: '#F59E0B',
+    },
+    {
+        title: 'Discharge Summary',
+        color: '#EF4444'
+    },
+    {
+        title: 'Referral Letter',
+        color: '#8B5CF6',
+    },
+    {
+        title: 'Insurance Document',
+        color: '#EC4899'
+    },
+    {
+        title: 'Consent Form',
+        color: '#F97316',
+    },
+    {
+        title: 'Medical History Record',
+        color: '#14B8A6'
+    },
+    {
+        title: 'Other',
+        color: '#6B7280'
+    }
+]
