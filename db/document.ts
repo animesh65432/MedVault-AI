@@ -814,3 +814,30 @@ export const GetDocumentMonthRange = async (db: SQLiteDatabase) => {
         newest: row?.newest?.slice(0, 7) ?? null,
     };
 };
+
+export async function GetDocumentTypesCount(db: SQLiteDatabase): Promise<number> {
+    const row = await db.getFirstAsync<{ count: number }>(
+        `SELECT COUNT(DISTINCT type) AS count FROM Documents`
+    )
+    return row?.count ?? 0
+}
+
+export async function GetAllergiesCount(db: SQLiteDatabase): Promise<number> {
+    const row = await db.getFirstAsync<{ count: number }>(
+        `SELECT COUNT(DISTINCT LOWER(TRIM(j.value))) AS count
+         FROM Documents d,
+              json_each(
+                CASE
+                  WHEN d.Allergies LIKE '[%' AND json_valid(d.Allergies)
+                    THEN d.Allergies
+                  ELSE '["' || REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(
+                         d.Allergies, '"', ''), '\\', ''), ',', '","'), ';', '","'), char(10), '","')
+                       || '"]'
+                END
+              ) AS j
+         WHERE d.Allergies IS NOT NULL
+           AND LOWER(TRIM(j.value)) NOT IN
+               ('', 'none', 'nil', 'n/a', 'na', 'no', 'null', 'no known allergies', 'nkda')`
+    )
+    return row?.count ?? 0
+}

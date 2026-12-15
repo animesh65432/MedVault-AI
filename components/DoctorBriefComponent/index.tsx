@@ -1,5 +1,6 @@
 import { C } from '@/constants/theme'
 import { scale } from '@/utils/scale'
+import { vScale } from '@/utils/vScale'
 import React from 'react'
 import { StyleSheet, View } from 'react-native'
 import Navbar from './Navbar'
@@ -17,10 +18,12 @@ const DoctorBriefComponent: React.FC = () => {
 const styles = StyleSheet.create({
     Container: {
         flex: 1,
-        backgroundColor: C.sheet,
+        backgroundColor: C.bg,
         display: "flex",
         flexDirection: "column",
-        gap: scale(7)
+        paddingHorizontal: scale(20),
+        paddingVertical: vScale(40),
+        gap: vScale(10)
     }
 })
 

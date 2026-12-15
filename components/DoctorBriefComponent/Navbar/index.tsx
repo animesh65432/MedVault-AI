@@ -1,21 +1,25 @@
 import { C } from '@/constants/theme';
 import { fs } from '@/utils/fs';
 import { scale } from '@/utils/scale';
-import AntDesign from '@expo/vector-icons/AntDesign';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const Navbar: React.FC = () => {
     const router = useRouter();
     return (
         <View style={styles.Container}>
-            <AntDesign
-                name="arrow-left"
-                size={scale(26)}
-                color={C.onBrand}
+            <TouchableOpacity
                 onPress={() => router.back()}
-            />
+                style={styles.backButton}
+            >
+                <MaterialIcons
+                    name="keyboard-arrow-left"
+                    size={scale(30)}
+                    color={C.bg}
+                />
+            </TouchableOpacity>
             <View style={styles.textContainer}>
                 <Text style={styles.title}>Doctor brief</Text>
                 <Text style={styles.description}>Everything in the folder , on one screen</Text>
@@ -28,26 +32,31 @@ const styles = StyleSheet.create({
     Container: {
         display: "flex",
         flexDirection: "column",
-        gap: scale(8),
-        backgroundColor: C.brand,
-        paddingHorizontal: scale(20),
-        paddingTop: scale(30),
-        paddingBottom: scale(15),
+        gap: scale(3)
     },
     textContainer: {
         display: "flex",
         flexDirection: "column",
-        gap: scale(3)
+        gap: scale(1)
     },
     title: {
-        fontSize: fs(28),
-        fontFamily: "Aeonik-Bold",
-        color: C.onBrand
+        fontSize: fs(34),
+        fontFamily: "Aeonik-Medium",
+        color: C.brand
     },
     description: {
-        fontSize: fs(16),
+        fontSize: fs(17),
         fontFamily: "Aeonik-Regular",
-        color: C.okBg
+        color: C.muted
+    },
+    backButton: {
+        backgroundColor: C.brand,
+        width: scale(40),
+        height: scale(40),
+        borderRadius: scale(12),
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center"
     }
 })
 

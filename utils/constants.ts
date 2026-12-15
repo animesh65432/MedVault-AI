@@ -198,3 +198,12 @@ export const ShowAllTypesCateGories = [
         color: '#6B7280'
     }
 ]
+
+export const MON = [
+    'Jan', 'Feb',
+    'Mar', 'Apr',
+    'May', 'Jun',
+    'Jul', 'Aug',
+    'Sep', 'Oct',
+    'Nov', 'Dec'
+]
